@@ -1,0 +1,2028 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Detectify API",
+    "version": "3.0.0",
+    "x-audience": "external-partner",
+    "x-api-id": "dd3adab4-6445-4f30-8dc9-c7444ae457be",
+    "description": "This page contains the documentation for the Detectify API V3 accessible at https://api.detectify.com/rest/v3\n## Authentication\nAll requests must be authenticated using an *API key* generated specifically for the V3 API on [the API-keys page](https://detectify.com/app/api-keys).    \n\nUsing the **Authorization** HTTP header:\n   ```bash\n   GET /rest/v3/ips HTTP/1.1\n   Host: api.detectify.com\n   Authorization: a47a82f1-7b6e-4562-8529-ff0b1e908a5b\n   ```\n",
+    "contact": {
+      "name": "Detectify",
+      "url": "https://api.detectify.com",
+      "email": "support@detectify.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.detectify.com/rest/v3"
+    }
+  ],
+  "paths": {
+    "/ips": {
+      "get": {
+        "tags": [
+          "IP Addresses"
+        ],
+        "summary": "Get all IP Addresses",
+        "description": "This query returns all the IP addresses which have been discovered on your attack surface.\nThe returned information contains information about the IP such as what domain and asset it is connected to, when it was first seen, as\nwell as metadata such as geolocation and ASN details.\n",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Next cursor value to continue the pagination. This value is optional and the query will start from the first page if left blank.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "eyJwYWdlIjoxfQ=="
+            },
+            "example": "ed99eb9a-bb0d-5dd5-a8e1-fff25e5ded54"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "This value will be used to determine the amount of items to be returned for each request.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 1000,
+              "example": 100
+            },
+            "example": 20
+          },
+          {
+            "name": "first_seen_before",
+            "in": "query",
+            "description": "All IP addresses first seen before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "first_seen_after",
+            "in": "query",
+            "description": "All IP addresses first seen after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_before",
+            "in": "query",
+            "description": "All IP addresses which disappeared before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_after",
+            "in": "query",
+            "description": "All IP addresses which disappeared after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetIPsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/technologies": {
+      "get": {
+        "tags": [
+          "Technology"
+        ],
+        "summary": "Get all technologies",
+        "description": "This query returns all discovered technologies on your attack surface.\n",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Next cursor value to continue the pagination. This value is optional and the query will start from the first page if left blank.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "eyJwYWdlIjoxfQ=="
+            },
+            "example": "ed99eb9a-bb0d-5dd5-a8e1-fff25e5ded54"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "This value will be used to determine the amount of items to be returned for each request.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 1000,
+              "example": 100
+            },
+            "example": 20
+          },
+          {
+            "name": "first_seen_before",
+            "in": "query",
+            "description": "All techs first seen before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "first_seen_after",
+            "in": "query",
+            "description": "All techs first seen after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_before",
+            "in": "query",
+            "description": "All techs which disappeared before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_after",
+            "in": "query",
+            "description": "All techs which disappeared after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTechnologiesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/ports": {
+      "get": {
+        "tags": [
+          "Ports"
+        ],
+        "summary": "Get all ports",
+        "description": "This query returns all discovered ports on your attack surface, including information to which IP and asset it was discovered on.",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Next cursor value to continue the pagination. This value is optional and the query will start from the first page if left blank.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "eyJwYWdlIjoxfQ=="
+            },
+            "example": "ed99eb9a-bb0d-5dd5-a8e1-fff25e5ded54"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "This value will be used to determine the amount of items to be returned for each request.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 1000,
+              "example": 100
+            },
+            "example": 20
+          },
+          {
+            "name": "first_seen_before",
+            "in": "query",
+            "description": "All ports first seen with open status before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "first_seen_after",
+            "in": "query",
+            "description": "All ports first seen with open status after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_before",
+            "in": "query",
+            "description": "All ports which disappeared before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_after",
+            "in": "query",
+            "description": "All ports which disappeared after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Return only ports having any of the listed statuses.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "x-extensible-enum": [
+                  "OPEN",
+                  "CLOSED"
+                ],
+                "example": "example"
+              },
+              "example": [
+                "example"
+              ]
+            },
+            "style": "form",
+            "explode": false,
+            "example": "OPEN,CLOSED"
+          },
+          {
+            "name": "port",
+            "in": "query",
+            "description": "Return only port numbers from the supplied list.",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int32",
+                "minimum": 0,
+                "maximum": 65535,
+                "example": 1
+              },
+              "example": [
+                1
+              ]
+            },
+            "style": "form",
+            "explode": false,
+            "example": "80,443"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPortsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/breaches": {
+      "get": {
+        "tags": [
+          "Breaches"
+        ],
+        "summary": "Get all breaches",
+        "description": "This query returns all policy breaches which have been detected on your assets.",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Next cursor value to continue the pagination. This value is optional and the query will start from the first page if left blank.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "eyJwYWdlIjoxfQ=="
+            },
+            "example": "ed99eb9a-bb0d-5dd5-a8e1-fff25e5ded54"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "This value will be used to determine the amount of items to be returned for each request.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 1000,
+              "example": 100
+            },
+            "example": 20
+          },
+          {
+            "name": "first_seen_before",
+            "in": "query",
+            "description": "All breaches first seen with new status before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "first_seen_after",
+            "in": "query",
+            "description": "All breaches first seen with new status after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_before",
+            "in": "query",
+            "description": "All breaches which disappeared before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "disappeared_after",
+            "in": "query",
+            "description": "All breaches which disappeared after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "status_updated_before",
+            "in": "query",
+            "description": "All breaches where status last updated before the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          },
+          {
+            "name": "status_updated_after",
+            "in": "query",
+            "description": "All breaches where status last updated after the given timestamp (exclusive). The timestamp is in the ISO 8601 format. The Date and time are separated by the \"T\" literal, and the Time and Timezone are separated by the \"+\" literal. For UTC time, you should simply use \"Z\" as the suffix, for other cases use URL encoding for the \"+\" literal.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "example": "2023-09-18T12:12:00Z"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetBreachesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/connectors": {
+      "get": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Get all connectors",
+        "description": "Returns all connectors owned by the teams associated with the API key.",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Next cursor value to continue the pagination. This value is optional and the query will start from the first page if left blank.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "eyJwYWdlIjoxfQ=="
+            },
+            "example": "ed99eb9a-bb0d-5dd5-a8e1-fff25e5ded54"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "This value will be used to determine the amount of items to be returned for each request.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1,
+              "maximum": 1000,
+              "example": 100
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetConnectorsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Create a connector",
+        "description": "Create a connector for the supplied team.",
+        "requestBody": {
+          "description": "Create a connector for the supplied team. The input varies based on the connector being created.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateConnectorInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "example": "2024-01-15T10:30:00Z"
+                },
+                "description": "The URL to fetch the newly created connector."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connector"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connectors/{id}": {
+      "get": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Get a single connector",
+        "description": "Returns a single connector by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "required": true,
+            "description": "The ID of the connector.",
+            "example": "rgg44cb5-90a1-67c4-b10b-71d8d8f0a98e"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connector"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - query parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified connector was not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Delete a single connector",
+        "description": "Delete a connector by its ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "required": true,
+            "description": "ID of a connector that should be deleted.",
+            "example": "rgg44cb5-90a1-67c4-b10b-71d8d8f0a98e"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid request - parameters or request payload is not according to specification. See status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The specified connector was not found.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/aws-external-id": {
+      "x-zally-ignore": [
+        134
+      ],
+      "get": {
+        "tags": [
+          "Connectors"
+        ],
+        "summary": "Get the external ID for setting up AWS role based authentication",
+        "description": "Returns the external ID for setting up AWS role based authentication. Each team has a single associated external ID, and the same ID can be used for setting up multiple connectors.",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "query",
+            "description": "Team ID for the team for which the external ID should be returned. Optional in case a single team ID is associated with the API key. Required for multi team API-keys.",
+            "example": "5605b488634efe810dff4276e28ca7f9",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "team-12345"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AWSExternalID"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error occurred - see status code and problem object for more information.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "A URI reference that uniquely identifies the problem type only in the context of the provided API. Opposed to the specification in RFC-9457, it is neither recommended to be dereferenceable and point to a human-readable documentation nor globally unique for the problem type.\n",
+            "default": "about:blank",
+            "example": "/invalid_request"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short summary of the problem type. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.\n",
+            "example": "some title for the error situation"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The HTTP status code generated by the origin server for this occurrence of the problem.\n",
+            "minimum": 100,
+            "maximum": 600,
+            "exclusiveMaximum": true,
+            "example": 400
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human readable explanation specific to this occurrence of the problem that is helpful to locate the problem and give advice on how to proceed. Written in English and readable for engineers, usually not suited for non technical stakeholders and not localized.\n",
+            "example": "some description for the error situation"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "A URI reference that identifies the specific occurrence of the problem, e.g. by adding a fragment identifier or sub-path to the problem type. May be used to locate the root of this problem in the source code.\n",
+            "example": "/invalid_request/query_parameters"
+          }
+        },
+        "example": {
+          "type": "standard",
+          "title": "Example Name",
+          "status": 1,
+          "detail": "Detailed information about this item.",
+          "instance": "example"
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "required": [
+          "self",
+          "first"
+        ],
+        "properties": {
+          "self": {
+            "description": "Pagination link pointing to the current page.",
+            "type": "string",
+            "format": "uri",
+            "example": "https://api.detectify.com/rest/v3/<path>"
+          },
+          "first": {
+            "description": "Pagination link pointing to the first page.",
+            "type": "string",
+            "format": "uri",
+            "example": "https://api.detectify.com/rest/v3/<path>"
+          },
+          "next": {
+            "description": "Pagination link pointing to the next page.",
+            "type": "string",
+            "format": "uri",
+            "example": "https://api.detectify.com/rest/v3/<path>?cursor=2b0b2ccb-b228-42ee-a7ae-03971489ed54"
+          }
+        },
+        "example": {
+          "self": "https://api.example.com/v1/resource",
+          "first": "https://api.example.com/v1/resource",
+          "next": "https://api.example.com/v1/resource"
+        }
+      },
+      "GetIPsResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IPAddress"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "example": {
+          "items": [
+            "example"
+          ],
+          "pagination": "2024-01-15T10:30:00Z"
+        }
+      },
+      "GetTechnologiesResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Technology"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "example": {
+          "items": [
+            "example"
+          ],
+          "pagination": "2024-01-15T10:30:00Z"
+        }
+      },
+      "GetPortsResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Port"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "example": {
+          "items": [
+            "example"
+          ],
+          "pagination": "2024-01-15T10:30:00Z"
+        }
+      },
+      "GetBreachesResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Breach"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "example": {
+          "items": [
+            "example"
+          ],
+          "pagination": "2024-01-15T10:30:00Z"
+        }
+      },
+      "AWSExternalID": {
+        "type": "object",
+        "required": [
+          "external_id",
+          "team_id"
+        ],
+        "properties": {
+          "external_id": {
+            "type": "string",
+            "x-go-name": "ExternalID",
+            "example": "9f66aa66-2bbc-41ed-8c4a-71236c7a111e"
+          },
+          "team_id": {
+            "type": "string",
+            "x-go-name": "TeamID",
+            "example": "5605b488634efe810dff4276e28ca7f9"
+          }
+        },
+        "example": {
+          "external_id": "12345678-1234-1234-1234-123456789abc",
+          "team_id": "team-12345"
+        }
+      },
+      "CreateConnectorInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "provider",
+          "options"
+        ],
+        "properties": {
+          "team_id": {
+            "type": "string",
+            "description": "Team ID for the team where the connector should be created. Optional in case a single team ID is associated with the API key. Required for multi team API-keys.",
+            "example": "5605b488634efe810dff4276e28ca7f9",
+            "x-go-name": "TeamID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name the connector should have in API and UI.",
+            "example": "My AWS Cred-Based Connector"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/ConnectorProvider"
+          },
+          "options": {
+            "$ref": "#/components/schemas/CreateConnectorInputOptions"
+          }
+        },
+        "example": {
+          "team_id": "team-12345",
+          "name": "Example Name",
+          "provider": "12345678-1234-1234-1234-123456789abc",
+          "options": "{\"key\": \"value\"}"
+        }
+      },
+      "ConnectorProvider": {
+        "type": "string",
+        "description": "Source of the connector.",
+        "example": "AWS_ROLE_BASED",
+        "enum": [
+          "AWS_ROLE_BASED",
+          "AWS_CRED_BASED",
+          "DIGITAL_OCEAN",
+          "GCP",
+          "CLOUDFLARE",
+          "ALIBABA",
+          "AZURE",
+          "GODADDY",
+          "NS1"
+        ],
+        "x-enum-varnames": [
+          "ProviderAWSRoleBased",
+          "ProviderAWSCredBased",
+          "ProviderDigitalOcean",
+          "ProviderGCP",
+          "ProviderCloudflare",
+          "ProviderAlibaba",
+          "ProviderAzure",
+          "ProviderGodaddy",
+          "ProviderNS1"
+        ]
+      },
+      "CreateConnectorInputOptions": {
+        "type": "object",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ConnectorCreateAwsCredBasedInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateAwsRoleBasedInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateDigitalOceanInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateGCPInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateCloudflareInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateAlibabaInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateAzureInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateGodaddyInput"
+          },
+          {
+            "$ref": "#/components/schemas/ConnectorCreateNS1Input"
+          }
+        ]
+      },
+      "ConnectorCreateAwsRoleBasedInput": {
+        "description": "Configuration options for a AWS Role-Based connector. For more information, see our [AWS Connector Guide](https://support.detectify.com/support/solutions/articles/48001250283-connector-for-aws-route53)",
+        "type": "object",
+        "required": [
+          "role_arn",
+          "external_id"
+        ],
+        "properties": {
+          "role_arn": {
+            "type": "string",
+            "example": "arn:aws:iam::123456789012:user/johndoe"
+          },
+          "external_id": {
+            "type": "string",
+            "example": "9f66aa66-2bbc-41ed-8c4a-71236c7a111e"
+          }
+        },
+        "example": {
+          "role_arn": "arn:aws:iam::123456789012:user/example",
+          "external_id": "12345678-1234-1234-1234-123456789abc"
+        }
+      },
+      "ConnectorCreateAwsCredBasedInput": {
+        "description": "Configuration options for a AWS Cred-Based connector. For more information, see our [AWS Connector Guide](https://support.detectify.com/support/solutions/articles/48001250283-connector-for-aws-route53)",
+        "type": "object",
+        "required": [
+          "access_key",
+          "secret_key"
+        ],
+        "properties": {
+          "access_key": {
+            "type": "string",
+            "example": "AKIAIOSFODNN7EXAMPLE"
+          },
+          "secret_key": {
+            "type": "string",
+            "example": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+          }
+        },
+        "example": {
+          "access_key": "example-key-12345",
+          "secret_key": "sk-example123456789"
+        }
+      },
+      "ConnectorCreateDigitalOceanInput": {
+        "description": "Configuration options for a Digital Ocean connector. For more information, see our [Digital Ocean Connector Guide](https://support.detectify.com/support/solutions/articles/48001251052-connector-for-digitalocean)",
+        "type": "object",
+        "required": [
+          "api_key"
+        ],
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "description": "Digital Ocean API key. Set *expiry* to **never** and limit write access.",
+            "example": "dop_v1_abc123def456ghi789jkl012mno345pqr678stu901vwx234yz"
+          }
+        },
+        "example": {
+          "api_key": "sk-example123456789"
+        }
+      },
+      "ConnectorCreateGCPInput": {
+        "description": "Configuration options for a Google Cloud DNS connector. For more information, see our [GCP Connector Guide](https://support.detectify.com/support/solutions/articles/48001251434-connector-for-google-cloud-dns)",
+        "type": "object",
+        "required": [
+          "service_account_key"
+        ],
+        "properties": {
+          "service_account_key": {
+            "type": "string",
+            "format": "byte",
+            "description": "The base64-encoded content of the JSON private key file as downloaded from the GCP console.",
+            "example": "ewogICJ0eXBlIjogInNlcnZpY2VfYWNjb3VudCIsCiAgInByb2plY3RfaWQiOiAibXktcHJvamVjdCIsCiAgInByaXZhdGVfa2V5X2lkIjogImFiYzEyMyIsCiAgInByaXZhdGVfa2V5IjogIi0tLS0tQkVHSU4gUlNBIFBSSVZBVEUgS0VZLS0tLS0iCn0="
+          },
+          "project_id": {
+            "type": "string",
+            "example": "my-project",
+            "description": "Set a Project ID if you only want to import resources from a specific project. By leaving it empty, we will import resources from all accessible projects."
+          }
+        },
+        "example": {
+          "service_account_key": "SGVsbG8gV29ybGQh",
+          "project_id": "proj-12345"
+        }
+      },
+      "ConnectorCreateCloudflareInput": {
+        "description": "Configuration options for a Cloudflare connector. For more information, see our [Cloudflare Connector Guide](https://support.detectify.com/support/solutions/articles/48001251704-connector-for-cloudflare)",
+        "type": "object",
+        "required": [
+          "api_token"
+        ],
+        "properties": {
+          "api_token": {
+            "type": "string",
+            "description": "Set permissions to **Zone**, **DNS** and **Read**. Include all or **specific zones** under Zone Resources depending on your needs.",
+            "example": "YJx9cQKQmJdQJmZqQJmZqQJmZqQJmZqQJmZqQJmZq"
+          }
+        },
+        "example": {
+          "api_token": "sk-example123456789"
+        }
+      },
+      "ConnectorCreateAlibabaInput": {
+        "description": "Configuration options for a Alibaba connector. For more information, see our [Alibaba Connector Guide](https://support.detectify.com/support/solutions/articles/48001251700-connector-for-alibaba-cloud)",
+        "type": "object",
+        "required": [
+          "region_id",
+          "access_key",
+          "access_key_secret"
+        ],
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "description": "Add the Region ID. A default value you could use for it is **cn-hangzhou**.",
+            "example": "cn-hangzhou"
+          },
+          "access_key": {
+            "type": "string",
+            "description": "Make sure to check the **OpenAPI Access** box and while granting permissions select **AliyunDNSReadOnlyAccess** as specified in our Knowledge Base guide.",
+            "example": "EXAMPLE-ACCESS-KEY-NOT-REAL"
+          },
+          "access_key_secret": {
+            "type": "string",
+            "example": "abc123def456ghi789jkl012mno345pqr678stu"
+          }
+        },
+        "example": {
+          "region_id": "12345678-1234-1234-1234-123456789abc",
+          "access_key": "example-key-12345",
+          "access_key_secret": "sk-example123456789"
+        }
+      },
+      "ConnectorCreateAzureInput": {
+        "description": "Configuration options for a Azure connector. For more information, see our [Azure Connector Guide](https://support.detectify.com/support/solutions/articles/48001251755-connector-for-azure)",
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "client_id",
+          "client_secret"
+        ],
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "description": "Directory (tenant) ID",
+            "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          },
+          "client_id": {
+            "type": "string",
+            "description": "Application (client) ID",
+            "example": "b2c3d4e5-f6a7-8901-bcde-f23456789012"
+          },
+          "client_secret": {
+            "type": "string",
+            "example": "x9y8Z7a6B5c4D3e2F1g0H9i8J7k6L5m4N3o2P1q0R"
+          },
+          "subscription_id": {
+            "type": "string",
+            "description": "Leave blank if you want to import all resources from all your subscriptions. Make sure the API roles have the right permissions as specified in our Knowledge Base guide.",
+            "example": "c3d4e5f6-a7b8-9012-cdef-345678901234"
+          }
+        },
+        "example": {
+          "tenant_id": "12345678-1234-1234-1234-123456789abc",
+          "client_id": "12345678-1234-1234-1234-123456789abc",
+          "client_secret": "sk-example123456789",
+          "subscription_id": "12345678-1234-1234-1234-123456789abc"
+        }
+      },
+      "ConnectorCreateGodaddyInput": {
+        "description": "Configuration options for a GoDaddy connector. For more information, see our [GoDaddy Connector Guide](https://support.detectify.com/support/solutions/articles/48001253582-connector-for-godaddy)",
+        "type": "object",
+        "required": [
+          "key",
+          "secret"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "dLPjMwD4D7jD_kD7D7D7D7"
+          },
+          "secret": {
+            "type": "string",
+            "example": "7D7D7D7D7D7D7D7D7D7D7D"
+          },
+          "shopper_id": {
+            "type": "string",
+            "description": "Needed if importing from another godaddy account than provided key/secret, if acting like a retailer or contractor.",
+            "example": "12345678"
+          }
+        },
+        "example": {
+          "key": "example-key-12345",
+          "secret": "sk-example123456789",
+          "shopper_id": "12345678-1234-1234-1234-123456789abc"
+        }
+      },
+      "ConnectorCreateNS1Input": {
+        "description": "Configuration options for a IBM NS1 connector. For more information, see our [IBM NS1 Connector Guide](https://support.detectify.com/support/solutions/articles/48001254690-connector-for-ibm-ns1)",
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Make sure to set DNS Permissions to **View Zones**. Enable Allow by Default to grant access to all zones except those under Denied Zones. Or disable Allow by Default to deny access to all zones except those listed under Allowed Zones.",
+            "example": "ns1-api-key-abc123def456"
+          }
+        },
+        "example": {
+          "key": "example-key-12345"
+        }
+      },
+      "IPAddress": {
+        "type": "object",
+        "required": [
+          "id",
+          "ip_address",
+          "active",
+          "enriched",
+          "domain_name",
+          "asset_id",
+          "team_id",
+          "ip_version",
+          "first_seen_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "0b14fd3e-9c30-4038-9d78-b5e7d992dc01",
+            "x-order": 1,
+            "x-go-name": "UUID"
+          },
+          "ip_address": {
+            "type": "string",
+            "example": "127.0.0.1",
+            "x-order": 2
+          },
+          "active": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether the IP address was seen in an A/AAAA record during the last scanning cycle.",
+            "x-order": 3
+          },
+          "enriched": {
+            "type": "boolean",
+            "example": true,
+            "description": "The information about the IP has been enriched with metadata such as geolocation and ASN.",
+            "x-order": 4
+          },
+          "domain_name": {
+            "type": "string",
+            "example": "example.com",
+            "description": "The domain the IP is connected to.",
+            "x-order": 5
+          },
+          "asset_id": {
+            "type": "string",
+            "example": "5605b488634efe810dff4276e28ca7f9",
+            "description": "The ID of the asset which the IP is connected to, this corresponds to the asset token in the V2 API.",
+            "x-order": 6,
+            "x-go-name": "AssetToken"
+          },
+          "team_id": {
+            "type": "string",
+            "example": "0e54921c386c666710134a5deecdbfe4",
+            "description": "The ID of the team owning the asset which the IP is connected to, this corresponds to the team token in the V2 API.",
+            "x-order": 7,
+            "x-go-name": "TeamToken"
+          },
+          "ip_version": {
+            "type": "string",
+            "example": "IPv4",
+            "enum": [
+              "IPV4",
+              "IPV6"
+            ],
+            "x-order": 8,
+            "x-go-name": "IPVersion"
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-09-18T12:12:00Z",
+            "x-order": 9
+          },
+          "disappeared_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2023-10-01T08:30:00Z",
+            "x-order": 10
+          },
+          "autonomous_system": {
+            "$ref": "#/components/schemas/AutonomousSystem"
+          },
+          "geolocation": {
+            "$ref": "#/components/schemas/Geolocation"
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "ip_address": "192.0.2.1",
+          "active": true,
+          "enriched": true,
+          "domain_name": "example.com",
+          "asset_id": "asset-12345",
+          "team_id": "team-12345",
+          "ip_version": "IPV4",
+          "first_seen_at": "2024-01-15T10:30:00Z",
+          "disappeared_at": "2024-01-15T10:30:00Z",
+          "autonomous_system": "IT Department",
+          "geolocation": "end-of-life"
+        }
+      },
+      "AutonomousSystem": {
+        "type": "object",
+        "x-order": 11,
+        "required": [
+          "name",
+          "domain",
+          "number"
+        ],
+        "nullable": true,
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "EDGECAST",
+            "x-go-name": "AsName",
+            "x-order": 1
+          },
+          "domain": {
+            "type": "string",
+            "example": "example.com",
+            "x-go-name": "AsDomain",
+            "x-order": 2
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32",
+            "example": 15133,
+            "x-go-name": "Asn",
+            "x-order": 3
+          }
+        },
+        "description": "Autonomous System Information (ASN) related to the IP.",
+        "example": {
+          "name": "Example Name",
+          "domain": "example.com",
+          "number": 1
+        }
+      },
+      "Geolocation": {
+        "type": "object",
+        "x-order": 12,
+        "required": [
+          "continent",
+          "continent_name",
+          "country",
+          "country_name"
+        ],
+        "nullable": true,
+        "properties": {
+          "continent": {
+            "type": "string",
+            "example": "NA",
+            "x-order": 1
+          },
+          "continent_name": {
+            "type": "string",
+            "example": "North America",
+            "x-order": 2
+          },
+          "country": {
+            "type": "string",
+            "example": "US",
+            "x-order": 3
+          },
+          "country_name": {
+            "type": "string",
+            "example": "United States",
+            "x-order": 4
+          }
+        },
+        "description": "The physical location of the IP address.",
+        "x-go-name": "GeoLocation",
+        "example": {
+          "continent": "example",
+          "continent_name": "Example Name",
+          "country": "US",
+          "country_name": "US"
+        }
+      },
+      "Technology": {
+        "type": "object",
+        "required": [
+          "id",
+          "asset_id",
+          "team_id",
+          "domain_name",
+          "name",
+          "categories",
+          "active",
+          "first_seen_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "0b14fd3e-9c30-4038-9d78-b5e7d992dc01",
+            "x-go-name": "UUID",
+            "x-order": 1
+          },
+          "asset_id": {
+            "type": "string",
+            "example": "5605b488634efe810dff4276e28ca7f9",
+            "description": "The ID of the asset which the technology is connected to, this corresponds to the asset token in the V2 API.",
+            "x-go-name": "AssetToken",
+            "x-order": 2
+          },
+          "team_id": {
+            "type": "string",
+            "example": "0e54921c386c666710134a5deecdbfe4",
+            "description": "The ID of the team owning the asset which the technology is connected to, this corresponds to the team token in the V2 API.",
+            "x-go-name": "TeamToken",
+            "x-order": 3
+          },
+          "domain_name": {
+            "type": "string",
+            "example": "example.com",
+            "description": "The domain on which the technology was discovered.",
+            "x-order": 4
+          },
+          "service_protocol": {
+            "type": "string",
+            "nullable": true,
+            "example": "https",
+            "description": "The protocol that was used when discovering the technology on a domain.",
+            "x-order": 5
+          },
+          "port": {
+            "type": "integer",
+            "nullable": true,
+            "format": "int32",
+            "minimum": 0,
+            "maximum": 65535,
+            "example": 443,
+            "x-order": 6,
+            "x-go-type": "int"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "example": "nginx",
+            "x-order": 7
+          },
+          "version": {
+            "type": "string",
+            "nullable": true,
+            "example": "1.25.2",
+            "x-order": 8
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "example"
+            },
+            "example": [
+              "Web servers",
+              "Reverse proxies"
+            ],
+            "x-order": 9
+          },
+          "active": {
+            "type": "boolean",
+            "example": true,
+            "description": "True or false depending on if the technology was seen on the domain+port+protocol combination in the last scanning cycle.",
+            "x-order": 10
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-09-18T12:12:00Z",
+            "x-order": 11
+          },
+          "disappeared_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2023-10-01T08:30:00Z",
+            "x-order": 12
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "asset_id": "asset-12345",
+          "team_id": "team-12345",
+          "domain_name": "example.com",
+          "service_protocol": "HTTPS",
+          "port": 443,
+          "name": "Example Name",
+          "version": "1.0.0",
+          "categories": [
+            "example"
+          ],
+          "active": true,
+          "first_seen_at": "2024-01-15T10:30:00Z",
+          "disappeared_at": "2024-01-15T10:30:00Z"
+        }
+      },
+      "Port": {
+        "type": "object",
+        "required": [
+          "id",
+          "asset_id",
+          "team_id",
+          "domain_name",
+          "status",
+          "ip_address",
+          "port",
+          "first_seen_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "0b14fd3e-9c30-4038-9d78-b5e7d992dc01",
+            "x-go-name": "ID",
+            "x-order": 1
+          },
+          "team_id": {
+            "type": "string",
+            "example": "0e54921c386c666710134a5deecdbfe4",
+            "description": "The ID of the team owning the asset which the port is connected to, this corresponds to the team token in the V2 API.",
+            "x-go-name": "TeamID",
+            "x-order": 2
+          },
+          "asset_id": {
+            "type": "string",
+            "example": "5605b488634efe810dff4276e28ca7f9",
+            "description": "The ID of the asset which the port is connected to, this corresponds to the asset token in the V2 API.",
+            "x-go-name": "AssetID",
+            "x-order": 3
+          },
+          "domain_name": {
+            "type": "string",
+            "example": "example.com",
+            "description": "The domain to which the IP where the port was discovered is connected.",
+            "x-order": 4
+          },
+          "ip_address": {
+            "type": "string",
+            "example": "127.0.0.1",
+            "description": "The IP on which the port was discovered.",
+            "x-go-name": "IPAddress",
+            "x-order": 5
+          },
+          "port": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "maximum": 65535,
+            "example": 443,
+            "x-order": 6,
+            "x-go-type": "int"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "x-enum-varnames": [
+              "PortStatusOpen",
+              "PortStatusClosed"
+            ],
+            "example": "OPEN",
+            "x-order": 7
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-09-18T12:12:00Z",
+            "x-order": 8
+          },
+          "disappeared_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2023-10-01T08:30:00Z",
+            "x-order": 9
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "team_id": "team-12345",
+          "asset_id": "asset-12345",
+          "domain_name": "example.com",
+          "ip_address": "192.0.2.1",
+          "port": 443,
+          "status": "OPEN",
+          "first_seen_at": "2024-01-15T10:30:00Z",
+          "disappeared_at": "2024-01-15T10:30:00Z"
+        }
+      },
+      "Breach": {
+        "type": "object",
+        "required": [
+          "id",
+          "policy_id",
+          "policy_name",
+          "asset_id",
+          "asset_name",
+          "severity",
+          "active",
+          "status",
+          "status_updated_at",
+          "first_seen_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "0b14fd3e-9c30-4038-9d78-b5e7d992dc01",
+            "x-go-name": "ID",
+            "x-order": 1
+          },
+          "policy_id": {
+            "type": "string",
+            "example": "0b14fd3e-9c30-4038-9d78-b5e7d992dc01",
+            "x-go-name": "PolicyID",
+            "x-order": 2
+          },
+          "policy_name": {
+            "type": "string",
+            "example": "My Policy",
+            "description": "The name you have set for the policy which is now in breach.",
+            "x-order": 3
+          },
+          "asset_id": {
+            "type": "string",
+            "example": "5605b488634efe810dff4276e28ca7",
+            "description": "The ID of the asset which the breach is connected to, this corresponds to the asset token in the V2 API.",
+            "x-go-name": "AssetToken",
+            "x-order": 4
+          },
+          "asset_name": {
+            "type": "string",
+            "example": "example.com",
+            "description": "The domain name of the asset which the breach is connected to.",
+            "x-order": 5
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ],
+            "x-enum-varnames": [
+              "SeverityInfo",
+              "SeverityLow",
+              "SeverityMedium",
+              "SeverityHigh",
+              "SeverityCritical"
+            ],
+            "description": "The breach severity is the severity configured for the policy.",
+            "example": "HIGH",
+            "x-order": 6
+          },
+          "active": {
+            "type": "boolean",
+            "example": true,
+            "description": "Active is true if status is NEW or REGRESSION, otherwise false.",
+            "x-order": 7
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "REGRESSION",
+              "RESOLVED"
+            ],
+            "x-enum-varnames": [
+              "BreachStatusNew",
+              "BreachStatusRegression",
+              "BreachStatusResolved"
+            ],
+            "description": "The breach status. A regression means the breach was first resolved but then reappeared.",
+            "example": "NEW",
+            "x-order": 8
+          },
+          "status_updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The last time the breach status changed.",
+            "example": "2023-09-18T12:12:00Z",
+            "x-order": 9
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The first time the breach was seen.",
+            "example": "2023-09-18T12:12:00Z",
+            "x-order": 10
+          },
+          "disappeared_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The time the breach was resolved.",
+            "nullable": true,
+            "example": "2023-10-01T08:30:00Z",
+            "x-order": 11
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "policy_id": "pol-12345",
+          "policy_name": "Example Name",
+          "asset_id": "asset-12345",
+          "asset_name": "Example Name",
+          "severity": "INFO",
+          "active": true,
+          "status": "NEW",
+          "status_updated_at": "2024-01-15T10:30:00Z",
+          "first_seen_at": "2024-01-15T10:30:00Z",
+          "disappeared_at": "2024-01-15T10:30:00Z"
+        }
+      },
+      "GetConnectorsResponse": {
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Connector"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "example": {
+          "items": [
+            "example"
+          ],
+          "pagination": "2024-01-15T10:30:00Z"
+        }
+      },
+      "Connector": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "team_id",
+          "status",
+          "provider",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "0b14fd3e-9c30-4038-9d78-b5e7d992dc01",
+            "x-go-name": "ID",
+            "x-order": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "detectify-aws-connector"
+          },
+          "team_id": {
+            "type": "string",
+            "example": "5605b488634efe810dff4276e28ca7f9",
+            "x-go-name": "TeamID"
+          },
+          "last_run": {
+            "$ref": "#/components/schemas/ConnectorLastRun"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/ConnectorProvider"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-09-18T12:12:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-09-18T12:12:00Z"
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "name": "Example Name",
+          "team_id": "team-12345",
+          "last_run": "2024-01-15T10:30:00Z",
+          "provider": "12345678-1234-1234-1234-123456789abc",
+          "created_at": "2024-01-15T10:30:00Z",
+          "updated_at": "2024-01-15T10:30:00Z"
+        }
+      },
+      "ConnectorLastRun": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILED",
+              "NOT_AVAILABLE"
+            ],
+            "x-enum-varnames": [
+              "StatusSuccess",
+              "StatusFailed",
+              "StatusNotAvailable"
+            ],
+            "example": "SUCCESS",
+            "x-order": 1
+          },
+          "error": {
+            "type": "string",
+            "example": "Invalid credentials: Make sure the access keys are active",
+            "x-order": 2
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-09-18T12:12:00Z",
+            "x-order": 3
+          }
+        },
+        "example": {
+          "status": "SUCCESS",
+          "error": "example",
+          "completed_at": "2024-01-15T10:30:00Z"
+        }
+      }
+    },
+    "securitySchemes": {
+      "api-key": {
+        "description": "API V3 key generated in the detectify app.",
+        "type": "apiKey",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "aikido",
+  "port": 3004,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "oauth/token",
+      "enabled": true,
+      "endpoint": "oauth/token",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\"access_token\": \"mock-aikido-token\", \"expires_in\": 3600}",
+          "bodyType": "INLINE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "daa9e586-dba2-452b-b7f8-0843ae28c8d5"
+        }
+      ],
+      "type": "http",
+      "uuid": "fd9f4561-257e-4028-a929-083ebbc8b75c"
+    },
+    {
+      "documentation": "issues/export",
+      "enabled": true,
+      "endpoint": "issues/export",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/aikido.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "3f50746c-93c2-4d50-9c1b-647ffac67d32"
+        }
+      ],
+      "type": "http",
+      "uuid": "dd91808e-51db-4912-9145-10e9b690aa77"
+    }
+  ],
+  "uuid": "2398b72e-15a9-4f6a-8c2a-030241ff3e72"
+}

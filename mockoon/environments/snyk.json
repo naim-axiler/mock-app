@@ -1,0 +1,80 @@
+{
+  "uuid": "a1000001-0000-4000-8000-000000000001",
+  "lastMigration": 33,
+  "name": "snyk",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "routes": [
+    {
+      "uuid": "a1000002-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "Health check \u2014 list orgs",
+      "method": "get",
+      "endpoint": "rest/orgs",
+      "responses": [
+        {
+          "uuid": "a1000003-0000-4000-8000-000000000003",
+          "body": "{\"data\":[{\"id\":\"test-org\",\"type\":\"org\",\"attributes\":{\"name\":\"Test Org\"}}]}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "a1000004-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "List issues for ingestion",
+      "method": "get",
+      "endpoint": "rest/orgs/:orgId/issues",
+      "responses": [
+        {
+          "uuid": "a1000005-0000-4000-8000-000000000005",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/snyk.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "proxyMode": false,
+  "cors": true,
+  "headers": []
+}

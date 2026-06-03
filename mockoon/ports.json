@@ -1,0 +1,20 @@
+{
+  "snyk": 3001,
+  "semgrep": 3002,
+  "corgea": 3003,
+  "aikido": 3004,
+  "blackduck": 3005,
+  "socket": 3006,
+  "tenable_vm": 3007,
+  "probely": 3008,
+  "detectify": 3009,
+  "stackhawk": 3010,
+  "wiz": 3011,
+  "cloudflare_waf": 3012,
+  "barracuda_waas": 3013,
+  "wallarm": 3014,
+  "tenable_asm": 3015,
+  "gitguardian": 3016,
+  "tenable_identity": 3017,
+  "github": 3018
+}

@@ -1,0 +1,113 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "tenable_identity",
+  "port": 3017,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "api/profiles",
+      "enabled": true,
+      "endpoint": "api/profiles",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/tenable_identity_profiles.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "df9c8c35-5232-4e2e-b7de-b7b6996064ac"
+        }
+      ],
+      "type": "http",
+      "uuid": "3a3ba03e-b7e0-4aad-b1fc-731731222990"
+    },
+    {
+      "documentation": "api/deviances/changed",
+      "enabled": true,
+      "endpoint": "api/deviances/changed",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/tenable_identity_deviances.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "51186c19-a60c-4acd-b06c-029de98d0769"
+        }
+      ],
+      "type": "http",
+      "uuid": "29cff14a-ba83-49fd-a61b-cbf3404fd0f8"
+    },
+    {
+      "documentation": "api/profiles/1/attacks",
+      "enabled": true,
+      "endpoint": "api/profiles/1/attacks",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/tenable_identity_attacks.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "fb1f2d76-9947-4922-8f27-f0605bd50b59"
+        }
+      ],
+      "type": "http",
+      "uuid": "0a588fed-a00d-455d-b915-6af1bacea7e7"
+    }
+  ],
+  "uuid": "4aadd578-0d89-4595-8729-e48e6c0aa977"
+}

@@ -1,0 +1,130 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "barracuda_waas",
+  "port": 3013,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "api_login",
+      "enabled": true,
+      "endpoint": "api_login",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\"status\": \"ok\"}",
+          "bodyType": "INLINE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "6b300dbf-9526-49b5-9e11-b4a6d44793d4"
+        }
+      ],
+      "type": "http",
+      "uuid": "a2497965-9e6b-4cb2-a9fc-dff25b5af26a"
+    },
+    {
+      "documentation": "applications/demo/logs/",
+      "enabled": true,
+      "endpoint": "applications/demo/logs/",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/barracuda_logs.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "d8159b75-bc73-4c7d-920b-ecd00d55db5b"
+        }
+      ],
+      "type": "http",
+      "uuid": "eb0ca248-6b86-40c3-ae5d-169cb7b44e38"
+    },
+    {
+      "documentation": "v4/waasapi/api_login",
+      "enabled": true,
+      "endpoint": "v4/waasapi/api_login",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\"status\": \"ok\"}",
+          "bodyType": "INLINE",
+          "default": true,
+          "statusCode": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "uuid": "6b300dbf-9526-49b5-9e11-b4a6d44793d5"
+        }
+      ],
+      "type": "http",
+      "uuid": "a2497965-9e6b-4cb2-a9fc-dff25b5af26b"
+    },
+    {
+      "documentation": "v4/waasapi/applications/demo/logs/",
+      "enabled": true,
+      "endpoint": "v4/waasapi/applications/demo/logs/",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "default": true,
+          "statusCode": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "uuid": "d8159b75-bc73-4c7d-920b-ecd00d55db5c",
+          "filePath": "/mock/generated/barracuda_logs.json",
+          "sendFileAsBody": false
+        }
+      ],
+      "type": "http",
+      "uuid": "eb0ca248-6b86-40c3-ae5d-169cb7b44e39"
+    }
+  ],
+  "uuid": "e99ad1e7-10e7-421a-90cb-3b604e9a4723"
+}

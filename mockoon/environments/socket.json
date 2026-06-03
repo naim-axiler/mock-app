@@ -1,0 +1,95 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "socket",
+  "port": 3006,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "orgs/demo/alerts",
+      "enabled": true,
+      "endpoint": "orgs/demo/alerts",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\n  \"endCursor\": \"\",\n  \"items\": [\n    {\n      \"createdAt\": \"2026-05-07T04:59:00Z\",\n      \"key\": \"socket-cve-lodash\",\n      \"locations\": [\n        {\n          \"artifact\": {\n            \"name\": \"lodash\",\n            \"version\": \"4.17.20\"\n          }\n        }\n      ],\n      \"severity\": \"critical\",\n      \"status\": \"open\",\n      \"title\": \"CVE-2024-1234 in lodash\",\n      \"type\": \"cve\",\n      \"vulnerability\": {\n        \"cveId\": \"CVE-2024-1234\",\n        \"cvssScore\": 9.8,\n        \"cweIds\": [\n          \"CWE-502\"\n        ]\n      }\n    },\n    {\n      \"createdAt\": \"2026-05-02T04:59:00Z\",\n      \"key\": \"socket-cve-express\",\n      \"locations\": [\n        {\n          \"artifact\": {\n            \"name\": \"express\",\n            \"version\": \"4.18.1\"\n          }\n        }\n      ],\n      \"severity\": \"high\",\n      \"status\": \"open\",\n      \"title\": \"CVE-2024-5678 in express\",\n      \"type\": \"cve\",\n      \"vulnerability\": {\n        \"cveId\": \"CVE-2024-5678\",\n        \"cvssScore\": 8.2,\n        \"cweIds\": [\n          \"CWE-89\"\n        ]\n      }\n    },\n    {\n      \"createdAt\": \"2026-05-17T04:59:00Z\",\n      \"key\": \"socket-malicious\",\n      \"locations\": [\n        {\n          \"artifact\": {\n            \"name\": \"suspicious-pkg\",\n            \"version\": \"1.0.0\"\n          }\n        }\n      ],\n      \"severity\": \"critical\",\n      \"status\": \"open\",\n      \"title\": \"Potentially malicious package detected\",\n      \"type\": \"malware\",\n      \"vulnerability\": {\n        \"cveId\": \"\",\n        \"cvssScore\": 0,\n        \"cweIds\": []\n      }\n    },\n    {\n      \"createdAt\": \"2026-04-27T04:59:00Z\",\n      \"key\": \"socket-outdated\",\n      \"locations\": [\n        {\n          \"artifact\": {\n            \"name\": \"react-dom\",\n            \"version\": \"17.0.1\"\n          }\n        }\n      ],\n      \"severity\": \"medium\",\n      \"status\": \"open\",\n      \"title\": \"Outdated dependency with known vulnerabilities\",\n      \"type\": \"outdated\",\n      \"vulnerability\": {\n        \"cveId\": \"CVE-2024-9012\",\n        \"cvssScore\": 6.5,\n        \"cweIds\": [\n          \"CWE-79\"\n        ]\n      }\n    }\n  ]\n}",
+          "bodyType": "INLINE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "b05c73ff-4d10-4c4d-8863-14fac26fb571"
+        }
+      ],
+      "type": "http",
+      "uuid": "31f1b0b3-0a13-46bf-b401-48bc865c51ec"
+    },
+    {
+      "documentation": "orgs/mocisoc/alerts",
+      "enabled": true,
+      "endpoint": "orgs/mocisoc/alerts",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\n  \"endCursor\": \"\",\n  \"items\": [\n    {\n      \"createdAt\": \"2026-05-07T04:59:00Z\",\n      \"key\": \"socket-cve-lodash\",\n      \"locations\": [{\"artifact\": {\"name\": \"lodash\", \"version\": \"4.17.20\"}}],\n      \"severity\": \"critical\",\n      \"status\": \"open\",\n      \"title\": \"CVE-2024-1234 in lodash\",\n      \"type\": \"cve\",\n      \"vulnerability\": {\"cveId\": \"CVE-2024-1234\", \"cvssScore\": 9.8, \"cweIds\": [\"CWE-502\"]}\n    },\n    {\n      \"createdAt\": \"2026-05-02T04:59:00Z\",\n      \"key\": \"socket-cve-express\",\n      \"locations\": [{\"artifact\": {\"name\": \"express\", \"version\": \"4.18.1\"}}],\n      \"severity\": \"high\",\n      \"status\": \"open\",\n      \"title\": \"CVE-2024-5678 in express\",\n      \"type\": \"cve\",\n      \"vulnerability\": {\"cveId\": \"CVE-2024-5678\", \"cvssScore\": 8.2, \"cweIds\": [\"CWE-89\"]}\n    }\n  ]\n}",
+          "bodyType": "INLINE",
+          "default": true,
+          "statusCode": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "uuid": "b05c73ff-4d10-4c4d-8863-14fac26fb572"
+        }
+      ],
+      "type": "http",
+      "uuid": "31f1b0b3-0a13-46bf-b401-48bc865c51ed"
+    },
+    {
+      "documentation": "orgs/healthcheck/alerts",
+      "enabled": true,
+      "endpoint": "orgs/healthcheck/alerts",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\"endCursor\": \"\", \"items\": []}",
+          "bodyType": "INLINE",
+          "default": true,
+          "statusCode": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "uuid": "b05c73ff-4d10-4c4d-8863-14fac26fb573"
+        }
+      ],
+      "type": "http",
+      "uuid": "31f1b0b3-0a13-46bf-b401-48bc865c51ee"
+    }
+  ],
+  "uuid": "d1d3d457-0dca-4c22-83fd-54c70f005f8c"
+}

@@ -1,0 +1,64 @@
+{
+  "ArtifactName": "acme-corp/payment-service:latest",
+  "ArtifactType": "container_image",
+  "CreatedAt": "2026-05-27T04:59:00Z",
+  "Results": [
+    {
+      "Class": "os-pkgs",
+      "Target": "acme-corp/payment-service:latest (debian 11.6)",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "CweIDs": [
+            "CWE-502"
+          ],
+          "Description": "A remote code execution vulnerability exists in Apache Log4j",
+          "FixedVersion": "2.17.1",
+          "InstalledVersion": "2.14.0",
+          "PkgName": "log4j-core",
+          "PrimaryURL": "https://nvd.nist.gov/vuln/detail/CVE-2024-1234",
+          "Severity": "CRITICAL",
+          "Title": "Log4j RCE vulnerability",
+          "VulnerabilityID": "CVE-2024-1234"
+        },
+        {
+          "CweIDs": [
+            "CWE-89"
+          ],
+          "Description": "Query parser vulnerability allows SQL injection",
+          "FixedVersion": "4.18.3",
+          "InstalledVersion": "4.18.1",
+          "PkgName": "express",
+          "PrimaryURL": "https://nvd.nist.gov/vuln/detail/CVE-2024-5678",
+          "Severity": "HIGH",
+          "Title": "SQL Injection in Express.js",
+          "VulnerabilityID": "CVE-2024-5678"
+        }
+      ]
+    },
+    {
+      "Class": "config",
+      "Misconfigurations": [
+        {
+          "Description": "The S3 bucket acme-public-assets has a bucket policy that allows public read access",
+          "ID": "AVD-AWS-0089",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/avd-aws-0089",
+          "Resolution": "Remove the public read policy from the S3 bucket",
+          "Severity": "CRITICAL",
+          "Title": "S3 bucket allows public read access"
+        },
+        {
+          "Description": "The RDS instance acme-prod-db does not have encryption enabled",
+          "ID": "AVD-AWS-0090",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/avd-aws-0090",
+          "Resolution": "Enable encryption at rest for the RDS instance",
+          "Severity": "HIGH",
+          "Title": "RDS database not encrypted at rest"
+        }
+      ],
+      "Target": "infra-terraform/main.tf",
+      "Type": "terraform"
+    }
+  ],
+  "SchemaVersion": 2
+}

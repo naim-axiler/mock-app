@@ -1,0 +1,47 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "cloudflare_waf",
+  "port": 3012,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "graphql",
+      "enabled": true,
+      "endpoint": "graphql",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/cloudflare_waf.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "d5978b7d-e00e-4333-8651-52c54631969b"
+        }
+      ],
+      "type": "http",
+      "uuid": "2e1fce8a-c62f-4056-b483-376aa5792648"
+    }
+  ],
+  "uuid": "fb50cf16-dc9d-48b5-9bec-ddb28c2af299"
+}

@@ -1,0 +1,80 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "corgea",
+  "port": 3003,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "issues",
+      "enabled": true,
+      "endpoint": "issues",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/corgea_sast.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "5bf980f1-3606-4755-8492-3e1d383e7169"
+        }
+      ],
+      "type": "http",
+      "uuid": "99a32501-8182-48ce-bd7d-4750782d8c8c"
+    },
+    {
+      "documentation": "issues/sca",
+      "enabled": true,
+      "endpoint": "issues/sca",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/corgea_sca.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "09a4ebaf-6fa1-4f56-aff5-b21718cfa9ba"
+        }
+      ],
+      "type": "http",
+      "uuid": "c7fe443a-f16c-447d-9ad2-52e523719729"
+    }
+  ],
+  "uuid": "3157de98-4fb5-43c1-8b46-ceab6ee81874"
+}

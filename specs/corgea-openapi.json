@@ -1,0 +1,4577 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Corgea API",
+    "version": "1.0.0",
+    "description": "API for interacting with Corgea's scanning and vulnerability management features"
+  },
+  "servers": [
+    {
+      "url": "https://www.corgea.app/api/v1",
+      "description": "Production server (multi-tenant)"
+    },
+    {
+      "url": "https://{instance}.corgea.app/api/v1",
+      "description": "Single tenant environment",
+      "variables": {
+        "instance": {
+          "description": "Your Corgea instance subdomain",
+          "default": "your-instance"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "CorgeaToken": []
+    },
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/verify": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Verify Token",
+        "description": "Verify the API token and optionally return user information",
+        "operationId": "verifyToken",
+        "parameters": [
+          {
+            "name": "user_info",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "example": true
+            },
+            "description": "Whether to include user information in the response"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Token is valid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "user": {
+                      "type": "object",
+                      "description": "User information (only included if user_info=true)",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 12345
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "user@example.com"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Example Name"
+                        },
+                        "company": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "example": 12345
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "Example Name"
+                            }
+                          },
+                          "example": {
+                            "id": 12345,
+                            "name": "Example Name"
+                          }
+                        }
+                      },
+                      "example": {
+                        "id": 12345,
+                        "email": "user@example.com",
+                        "name": "Example Name",
+                        "company": {
+                          "id": 12345,
+                          "name": "Example Name"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "user": {
+                      "id": 12345,
+                      "email": "user@example.com",
+                      "name": "Example Name",
+                      "company": {
+                        "id": 12345,
+                        "name": "Example Name"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/verify/{token}": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Verify Token (Deprecated)",
+        "operationId": "verifyTokenDeprecated",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "sk-example123456789"
+            },
+            "description": "The token to be verified"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Token is valid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": true,
+        "security": []
+      }
+    },
+    "/auth/logins": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Login Attempts",
+        "description": "Retrieve successful login attempts for users",
+        "operationId": "getAuthLogins",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 20,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include logins after this ISO 8601 timestamp"
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include logins before this ISO 8601 timestamp"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "x86_64"
+            },
+            "description": "Filter by username"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc",
+              "example": "asc"
+            },
+            "description": "Sort order for results"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Login attempts retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_logins": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "logins": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-01-15T10:30:00Z"
+                          },
+                          "username": {
+                            "type": "string",
+                            "example": "johndoe"
+                          },
+                          "user_id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "user_agent": {
+                            "type": "string",
+                            "example": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+                          },
+                          "path": {
+                            "type": "string",
+                            "example": "/path/to/file.txt"
+                          }
+                        },
+                        "example": {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "username": "johndoe",
+                          "user_id": 12345,
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "username": "johndoe",
+                          "user_id": 12345,
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_logins": 42,
+                    "logins": [
+                      {
+                        "id": 12345,
+                        "timestamp": "2024-01-15T10:30:00Z",
+                        "username": "johndoe",
+                        "user_id": 12345,
+                        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                        "path": "/path/to/file.txt"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing token"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        }
+      }
+    },
+    "/auth/failed-logins": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Failed Login Attempts",
+        "description": "Retrieve failed login attempts for users",
+        "operationId": "getAuthFailedLogins",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include failed logins after this ISO 8601 timestamp"
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include failed logins before this ISO 8601 timestamp"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "x86_64"
+            },
+            "description": "Filter by username"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc",
+              "example": "asc"
+            },
+            "description": "Sort order for results"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Failed login attempts retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_failed_logins": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "failed_logins": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-01-15T10:30:00Z"
+                          },
+                          "username": {
+                            "type": "string",
+                            "example": "johndoe"
+                          },
+                          "user_id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "user_agent": {
+                            "type": "string",
+                            "example": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+                          },
+                          "path": {
+                            "type": "string",
+                            "example": "/path/to/file.txt"
+                          }
+                        },
+                        "example": {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "username": "johndoe",
+                          "user_id": 12345,
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "username": "johndoe",
+                          "user_id": 12345,
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_failed_logins": 42,
+                    "failed_logins": [
+                      {
+                        "id": 12345,
+                        "timestamp": "2024-01-15T10:30:00Z",
+                        "username": "johndoe",
+                        "user_id": 12345,
+                        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                        "path": "/path/to/file.txt"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing token"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/logins": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get User Login Attempts",
+        "description": "Retrieve successful login attempts for a specific user",
+        "operationId": "getUserLogins",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 12345
+            },
+            "description": "User ID to fetch logins for"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include logins after this ISO 8601 timestamp"
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include logins before this ISO 8601 timestamp"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc",
+              "example": "asc"
+            },
+            "description": "Sort order for results"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Login attempts retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_logins": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "logins": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-01-15T10:30:00Z"
+                          },
+                          "user_agent": {
+                            "type": "string",
+                            "example": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+                          },
+                          "path": {
+                            "type": "string",
+                            "example": "/path/to/file.txt"
+                          }
+                        },
+                        "example": {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_logins": 42,
+                    "logins": [
+                      {
+                        "id": 12345,
+                        "timestamp": "2024-01-15T10:30:00Z",
+                        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                        "path": "/path/to/file.txt"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user ID format"
+          },
+          "401": {
+            "description": "Invalid or missing token"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      }
+    },
+    "/users/{user_id}/failed-logins": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get User Failed Login Attempts",
+        "description": "Retrieve failed login attempts for a specific user",
+        "operationId": "getUserFailedLogins",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 12345
+            },
+            "description": "User ID to fetch failed logins for"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include failed logins after this ISO 8601 timestamp"
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Only include failed logins before this ISO 8601 timestamp"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc",
+              "example": "asc"
+            },
+            "description": "Sort order for results"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Failed login attempts retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_failed_logins": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "failed_logins": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "example": 12345
+                          },
+                          "timestamp": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-01-15T10:30:00Z"
+                          },
+                          "user_agent": {
+                            "type": "string",
+                            "example": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+                          },
+                          "path": {
+                            "type": "string",
+                            "example": "/path/to/file.txt"
+                          }
+                        },
+                        "example": {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": 12345,
+                          "timestamp": "2024-01-15T10:30:00Z",
+                          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                          "path": "/path/to/file.txt"
+                        }
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_failed_logins": 42,
+                    "failed_logins": [
+                      {
+                        "id": 12345,
+                        "timestamp": "2024-01-15T10:30:00Z",
+                        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+                        "path": "/path/to/file.txt"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user ID format"
+          },
+          "401": {
+            "description": "Invalid or missing token"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      }
+    },
+    "/issues": {
+      "get": {
+        "tags": [
+          "Issues"
+        ],
+        "summary": "List All Issues",
+        "description": "Retrieve a list of all security issues for the authenticated user's company",
+        "operationId": "listIssues",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Filter issues by project name"
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "my-org/my-repo"
+            },
+            "description": "Filter issues by repository URL"
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "main"
+            },
+            "description": "Filter issues by branch name"
+          },
+          {
+            "name": "triggered_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Filter issues to the latest scan triggered by a specific user. Use an email address or \"current_user\"."
+          },
+          {
+            "name": "scan_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "partial"
+              ],
+              "example": "full"
+            },
+            "description": "Filter issues to the latest scan by scan type. Use \"full\" or \"partial\"."
+          },
+          {
+            "name": "show_false_positives",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "example": true
+            },
+            "description": "Include issues marked as false positives (manual or AI). By default false positives are excluded."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issues retrieved successfully or no project found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "ok"
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "total_pages": {
+                          "type": "integer"
+                        },
+                        "total_issues": {
+                          "type": "integer"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Issue"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "no_project_found"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/issue/{issue_id}": {
+      "get": {
+        "tags": [
+          "Issues"
+        ],
+        "summary": "Get Issue",
+        "description": "Retrieves details of a specific issue",
+        "operationId": "getIssue",
+        "parameters": [
+          {
+            "name": "issue_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the issue"
+          },
+          {
+            "name": "show_full_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "example": true
+            },
+            "description": "Whether to include the full code in the response"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issue details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "issue": {
+                      "$ref": "#/components/schemas/IssueDetail"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "issue": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Issue not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Issue not found"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/{scan_id}/issues": {
+      "get": {
+        "tags": [
+          "Issues"
+        ],
+        "summary": "Get Issues for Scan",
+        "description": "Retrieves a list of issues for a specific scan",
+        "operationId": "getScanIssues",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the scan"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Filter by urgency levels (comma-separated). Valid values: CR, HI, ME, LO",
+            "example": "CR,HI"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "active"
+            },
+            "description": "Filter by status (comma-separated). Valid values: fixed, false_positive, accepted_risk, open, fix_in_progress, duplicate",
+            "example": "open,fix_in_progress"
+          },
+          {
+            "name": "show_false_positives",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "example": true
+            },
+            "description": "Include issues marked as false positives (manual or AI). By default false positives are excluded.",
+            "example": true
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "en"
+            },
+            "description": "Filter by programming language (case-insensitive)",
+            "example": "python"
+          },
+          {
+            "name": "file_path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "/path/to/file.txt"
+            },
+            "description": "Filter by file path (partial match)",
+            "example": "src/auth"
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2024-01-15T10:30:00Z"
+            },
+            "description": "Filter by classification/CWE (partial match)",
+            "example": "CWE-89"
+          },
+          {
+            "name": "sla_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "active"
+            },
+            "description": "Filter by SLA status (comma-separated). Valid values: overdue, escalated",
+            "example": "overdue"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "-created_at",
+                "urgency",
+                "-urgency",
+                "status",
+                "-status",
+                "classification",
+                "-classification"
+              ],
+              "example": "created_at"
+            },
+            "description": "Sort results by field (prefix with '-' for descending order)",
+            "example": "-created_at"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issues retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_issues": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Issue"
+                      },
+                      "example": [
+                        "example"
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_issues": 42,
+                    "issues": [
+                      "example"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scan not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Scan not found"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/issues/sca": {
+      "get": {
+        "tags": [
+          "Issues",
+          "SCA"
+        ],
+        "summary": "Get SCA Issues",
+        "description": "Retrieve a list of Software Composition Analysis (SCA) issues",
+        "operationId": "listScaIssues",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Filter SCA issues by project name"
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "my-org/my-repo"
+            },
+            "description": "Filter SCA issues by repository URL"
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "main"
+            },
+            "description": "Filter SCA issues by branch name"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "high"
+            },
+            "description": "Filter by severity levels (comma-separated). Valid values: CRITICAL, HIGH, MEDIUM, LOW",
+            "example": "CRITICAL,HIGH"
+          },
+          {
+            "name": "package",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "lodash"
+            },
+            "description": "Filter by package name (partial match)",
+            "example": "lodash"
+          },
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "Linux"
+            },
+            "description": "Filter by package ecosystem (case-insensitive)",
+            "example": "npm"
+          },
+          {
+            "name": "cve",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "CVE-2024-1234"
+            },
+            "description": "Filter by CVE identifier (partial match)",
+            "example": "CVE-2021"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "/path/to/file.txt"
+            },
+            "description": "Filter by file path (partial match)",
+            "example": "package.json"
+          },
+          {
+            "name": "has_fix",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "description": "Filter by whether a fix is available (true/false)",
+            "example": true
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "-created_at",
+                "severity",
+                "-severity",
+                "package",
+                "-package",
+                "ecosystem",
+                "-ecosystem"
+              ],
+              "example": "created_at"
+            },
+            "description": "Sort results by field (prefix with '-' for descending order)",
+            "example": "-severity"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SCA issues retrieved successfully or no project found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "ok"
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "total_pages": {
+                          "type": "integer"
+                        },
+                        "total_issues": {
+                          "type": "integer"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/SCAIssue"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "no_project_found"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/{scan_id}/issues/sca": {
+      "get": {
+        "tags": [
+          "Issues",
+          "SCA"
+        ],
+        "summary": "Get SCA Issues for Scan",
+        "description": "Retrieve SCA issues for a specific scan",
+        "operationId": "getScanScaIssues",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the scan"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "high"
+            },
+            "description": "Filter by severity levels (comma-separated). Valid values: CRITICAL, HIGH, MEDIUM, LOW",
+            "example": "CRITICAL,HIGH"
+          },
+          {
+            "name": "package",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "lodash"
+            },
+            "description": "Filter by package name (partial match)",
+            "example": "lodash"
+          },
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "Linux"
+            },
+            "description": "Filter by package ecosystem (case-insensitive)",
+            "example": "npm"
+          },
+          {
+            "name": "cve",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "CVE-2024-1234"
+            },
+            "description": "Filter by CVE identifier (partial match)",
+            "example": "CVE-2021"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "/path/to/file.txt"
+            },
+            "description": "Filter by file path (partial match)",
+            "example": "package.json"
+          },
+          {
+            "name": "has_fix",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "description": "Filter by whether a fix is available (true/false)",
+            "example": true
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "-created_at",
+                "severity",
+                "-severity",
+                "package",
+                "-package",
+                "ecosystem",
+                "-ecosystem"
+              ],
+              "example": "created_at"
+            },
+            "description": "Sort results by field (prefix with '-' for descending order)",
+            "example": "-severity"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SCA issues retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_issues": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SCAIssue"
+                      },
+                      "example": [
+                        "example"
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_issues": 42,
+                    "issues": [
+                      "example"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scan not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Scan not found"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scans": {
+      "get": {
+        "tags": [
+          "Scans"
+        ],
+        "summary": "Get Scans",
+        "description": "Retrieves a list of scans for the authenticated user's company",
+        "operationId": "getScans",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Filter scans by project name"
+          },
+          {
+            "name": "triggered_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Filter scans by the user who triggered them. Use an email address or \"current_user\"."
+          },
+          {
+            "name": "scan_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "partial"
+              ],
+              "example": "full"
+            },
+            "description": "Filter scans by type. Use \"full\" for full scans or \"partial\" for scans limited to selected files."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scans retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "scans": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "example": "12345678-1234-1234-1234-123456789abc"
+                          },
+                          "engine": {
+                            "type": "string",
+                            "example": "corgea"
+                          },
+                          "project": {
+                            "type": "string",
+                            "example": "example"
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2024-01-15T10:30:00Z"
+                          },
+                          "repo": {
+                            "type": "string",
+                            "example": "my-org/my-repo"
+                          },
+                          "branch": {
+                            "type": "string",
+                            "example": "main"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "completed",
+                              "in_progress",
+                              "failed"
+                            ],
+                            "example": "completed"
+                          },
+                          "pull_request_id": {
+                            "type": "integer",
+                            "nullable": true,
+                            "example": 12345
+                          }
+                        },
+                        "example": {
+                          "id": "12345678-1234-1234-1234-123456789abc",
+                          "engine": "example",
+                          "project": "example",
+                          "created_at": "2024-01-15T10:30:00Z",
+                          "repo": "my-org/my-repo",
+                          "branch": "main",
+                          "status": "completed",
+                          "pull_request_id": 12345
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": "12345678-1234-1234-1234-123456789abc",
+                          "engine": "example",
+                          "project": "example",
+                          "created_at": "2024-01-15T10:30:00Z",
+                          "repo": "my-org/my-repo",
+                          "branch": "main",
+                          "status": "completed",
+                          "pull_request_id": 12345
+                        }
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "scans": [
+                      {
+                        "id": "12345678-1234-1234-1234-123456789abc",
+                        "engine": "example",
+                        "project": "example",
+                        "created_at": "2024-01-15T10:30:00Z",
+                        "repo": "my-org/my-repo",
+                        "branch": "main",
+                        "status": "completed",
+                        "pull_request_id": 12345
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/{scan_id}": {
+      "get": {
+        "tags": [
+          "Scans"
+        ],
+        "summary": "Get Scan",
+        "description": "Retrieves details of a specific scan",
+        "operationId": "getScan",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the scan"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scan details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "12345678-1234-1234-1234-123456789abc"
+                    },
+                    "project": {
+                      "type": "string",
+                      "example": "example"
+                    },
+                    "repo": {
+                      "type": "string",
+                      "example": "my-org/my-repo"
+                    },
+                    "branch": {
+                      "type": "string",
+                      "example": "main"
+                    },
+                    "scan_status": {
+                      "type": "string",
+                      "enum": [
+                        "completed",
+                        "in_progress",
+                        "failed"
+                      ],
+                      "example": "completed"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "example": "example"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2024-01-15T10:30:00Z"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "id": "12345678-1234-1234-1234-123456789abc",
+                    "project": "example",
+                    "repo": "my-org/my-repo",
+                    "branch": "main",
+                    "scan_status": "completed",
+                    "engine": "example",
+                    "created_at": "2024-01-15T10:30:00Z"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scan not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Scan doesn't exist"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/{scan_id}/report": {
+      "get": {
+        "tags": [
+          "Scans",
+          "Reports"
+        ],
+        "summary": "Get Scan Report",
+        "description": "Retrieve scan report in HTML or SARIF format",
+        "operationId": "getScanReport",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the scan"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sarif",
+                "html"
+              ],
+              "default": "sarif",
+              "example": "sarif"
+            },
+            "description": "Report format (html or sarif)"
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "cwe",
+              "example": "example"
+            },
+            "description": "View type for HTML reports"
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CR",
+                "HI",
+                "ME",
+                "LO"
+              ],
+              "example": "CR"
+            },
+            "description": "Filter by urgency level"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Report retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "SARIF report when format=sarif",
+                  "type": "object"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "HTML report when format=html",
+                  "example": "example response"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Filename for download when format=sarif",
+                "schema": {
+                  "type": "string",
+                  "example": "Linux"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scan not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Scan not found"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Report generation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "SARIF export failed. Please try again later or contact support."
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/{scan_id}/check_blocking_rules": {
+      "get": {
+        "tags": [
+          "Scans",
+          "Policies"
+        ],
+        "summary": "Check Blocking Rules",
+        "description": "Check if scan issues violate any blocking rules",
+        "operationId": "checkBlockingRules",
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the scan"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Blocking rules check completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "block": {
+                      "type": "boolean",
+                      "description": "Whether the scan is blocked by any rules",
+                      "example": true
+                    },
+                    "blocking_issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "example": "12345678-1234-1234-1234-123456789abc"
+                          },
+                          "triggered_by_rules": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "example": "example"
+                            },
+                            "example": [
+                              "example"
+                            ]
+                          }
+                        },
+                        "example": {
+                          "id": "12345678-1234-1234-1234-123456789abc",
+                          "triggered_by_rules": [
+                            "example"
+                          ]
+                        }
+                      },
+                      "example": [
+                        {
+                          "id": "12345678-1234-1234-1234-123456789abc",
+                          "triggered_by_rules": [
+                            "example"
+                          ]
+                        }
+                      ]
+                    },
+                    "stats": {
+                      "type": "object",
+                      "properties": {
+                        "total_issues": {
+                          "type": "integer",
+                          "example": 42
+                        },
+                        "blocked_issues": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      },
+                      "example": {
+                        "total_issues": 42,
+                        "blocked_issues": 1
+                      }
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  },
+                  "example": {
+                    "block": true,
+                    "blocking_issues": [
+                      {
+                        "id": "12345678-1234-1234-1234-123456789abc",
+                        "triggered_by_rules": [
+                          "example"
+                        ]
+                      }
+                    ],
+                    "stats": {
+                      "total_issues": 42,
+                      "blocked_issues": 1
+                    },
+                    "page": 1,
+                    "total_pages": 1
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scan not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "SAST scan not found"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/blocking-rules": {
+      "get": {
+        "tags": [
+          "Policies"
+        ],
+        "summary": "List Blocking Rules",
+        "description": "Retrieve all blocking rules for the authenticated user's company",
+        "operationId": "listBlockingRules",
+        "responses": {
+          "200": {
+            "description": "Blocking rules retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "blocking_rules": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BlockingRule"
+                      },
+                      "example": [
+                        "example"
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "blocking_rules": [
+                      "example"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Missing or invalid authorization header"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "An error occurred while fetching blocking rules"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "List Projects",
+        "description": "Retrieve a list of projects for the authenticated user's company",
+        "operationId": "listProjects",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "Example Name"
+            },
+            "description": "Filter projects by name (case-insensitive partial match)"
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example-tag"
+            },
+            "description": "Filter by tags (comma-separated)",
+            "example": "production,backend"
+          },
+          {
+            "name": "repo_url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "https://api.example.com/v1/resource"
+            },
+            "description": "Filter projects by repository URL (case-insensitive partial match)",
+            "example": "github.com/corgea/backend-api"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "example": 1
+            },
+            "description": "The page number for pagination"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50,
+              "example": 20
+            },
+            "description": "The number of results per page"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "-created_at",
+                "name",
+                "-name"
+              ],
+              "example": "created_at"
+            },
+            "description": "Sort results by field (prefix with '-' for descending order)",
+            "example": "-created_at"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Projects retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "page": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_pages": {
+                      "type": "integer",
+                      "example": 1
+                    },
+                    "total_projects": {
+                      "type": "integer",
+                      "example": 42
+                    },
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Project"
+                      },
+                      "example": [
+                        "example"
+                      ]
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "page": 1,
+                    "total_pages": 1,
+                    "total_projects": 42,
+                    "projects": [
+                      "example"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "API key is missing"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                },
+                "examples": {
+                  "missing_token": {
+                    "summary": "API key header is missing",
+                    "value": {
+                      "error": "API key is missing"
+                    }
+                  },
+                  "invalid_token": {
+                    "summary": "API key is invalid",
+                    "value": {
+                      "error": "Invalid API key"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{project_id}/tags": {
+      "patch": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Update Project Tags",
+        "description": "Add, remove, or replace tags for a project. Incoming tags are trimmed, lowercased, empty values are ignored, and duplicate values are removed before the update is applied.",
+        "operationId": "updateProjectTags",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 12345
+            },
+            "description": "The ID of the project to update"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "operation",
+                  "tags"
+                ],
+                "properties": {
+                  "operation": {
+                    "type": "string",
+                    "enum": [
+                      "add",
+                      "remove",
+                      "replace"
+                    ],
+                    "description": "How to apply the provided tags to the current project tag list",
+                    "example": "add"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": "example"
+                    },
+                    "description": "Tags to add, remove, or replace after normalization",
+                    "example": [
+                      "example"
+                    ]
+                  }
+                },
+                "example": {
+                  "operation": "add",
+                  "tags": [
+                    "example"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Project tags updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "project": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 12345
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Example Name"
+                        },
+                        "repo_url": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": "The repository URL associated with the project, when available",
+                          "example": "https://api.example.com/v1/resource"
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "example"
+                          },
+                          "description": "Normalized project tags after the update",
+                          "example": [
+                            "example"
+                          ]
+                        }
+                      },
+                      "example": {
+                        "id": 12345,
+                        "name": "Example Name",
+                        "repo_url": "https://api.example.com/v1/resource",
+                        "tags": [
+                          "example"
+                        ]
+                      }
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "project": {
+                      "id": 12345,
+                      "name": "Example Name",
+                      "repo_url": "https://api.example.com/v1/resource",
+                      "tags": [
+                        "example"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "tags must be a list"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Request body is not valid JSON",
+                    "value": {
+                      "error": "Invalid JSON body"
+                    }
+                  },
+                  "invalid_operation": {
+                    "summary": "Operation is not supported",
+                    "value": {
+                      "error": "operation must be one of: add, remove, replace"
+                    }
+                  },
+                  "tags_not_list": {
+                    "summary": "Tags field is not an array",
+                    "value": {
+                      "error": "tags must be a list"
+                    }
+                  },
+                  "tag_not_string": {
+                    "summary": "One or more tags are not strings",
+                    "value": {
+                      "error": "all tags must be strings"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "API key is missing"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                },
+                "examples": {
+                  "missing_token": {
+                    "summary": "API key header is missing",
+                    "value": {
+                      "error": "API key is missing"
+                    }
+                  },
+                  "invalid_token": {
+                    "summary": "API key is invalid",
+                    "value": {
+                      "error": "Invalid API key"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project is hidden by Project Access Control",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Project doesn't exist"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/start-scan": {
+      "post": {
+        "tags": [
+          "Starting Corgea Scan"
+        ],
+        "summary": "Start New Scan",
+        "description": "Initiates a new BLAST scan with file upload. Accepts one or more files for scanning.",
+        "operationId": "startScan",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "scan_type",
+                  "files"
+                ],
+                "properties": {
+                  "scan_type": {
+                    "type": "string",
+                    "enum": [
+                      "blast"
+                    ],
+                    "default": "blast",
+                    "description": "Currently only blast scan is supported",
+                    "example": "blast"
+                  },
+                  "repo_url": {
+                    "type": "string",
+                    "description": "The URL of the repository (optional)",
+                    "example": "https://api.example.com/v1/resource"
+                  },
+                  "branch": {
+                    "type": "string",
+                    "description": "The branch to be scanned (optional)",
+                    "example": "main"
+                  },
+                  "sha": {
+                    "type": "string",
+                    "description": "The commit SHA to be scanned (optional)",
+                    "example": "abc123def456789"
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary",
+                      "example": "example"
+                    },
+                    "description": "Source code files to be scanned. For BLAST scans, only a single file is currently supported.",
+                    "example": [
+                      "example"
+                    ]
+                  }
+                },
+                "example": {
+                  "scan_type": "blast",
+                  "repo_url": "https://api.example.com/v1/resource",
+                  "branch": "main",
+                  "sha": "abc123def456789",
+                  "files": [
+                    "example"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scan initiated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Successfully initiated upload at /tmp/uploads/transfer_id"
+                    },
+                    "transfer_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "example": "c9b0a8c7-f9b4-4c10-9d58-cd4c7e1c9c52"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "OK"
+                      ],
+                      "example": "OK"
+                    }
+                  },
+                  "example": {
+                    "message": "An example message.",
+                    "transfer_id": "12345678-1234-1234-1234-123456789abc",
+                    "status": "OK"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "No files uploaded for blast"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                },
+                "examples": {
+                  "no_files": {
+                    "summary": "No files uploaded",
+                    "value": {
+                      "status": "error",
+                      "message": "No files uploaded for blast"
+                    }
+                  },
+                  "multiple_files": {
+                    "summary": "Multiple files for BLAST scan",
+                    "value": {
+                      "status": "error",
+                      "message": "Multiple files uploaded for blast"
+                    }
+                  },
+                  "scan_not_enabled": {
+                    "summary": "Scan type not enabled",
+                    "value": {
+                      "status": "error",
+                      "message": "Only Blast scan is currently enabled by the API"
+                    }
+                  },
+                  "file_validation_error": {
+                    "summary": "File validation failed",
+                    "value": {
+                      "status": "error",
+                      "message": "File validation error: Invalid file type or size"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/start-scan/{transfer_id}": {
+      "head": {
+        "tags": [
+          "Starting Corgea Scan"
+        ],
+        "summary": "Check Upload Status",
+        "description": "Check the current status of an upload",
+        "operationId": "checkUploadStatus",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The transfer ID to check"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Upload status retrieved",
+            "headers": {
+              "Upload-Offset": {
+                "schema": {
+                  "type": "integer",
+                  "example": 0
+                },
+                "description": "Current upload offset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "success",
+                        "error"
+                      ],
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Offset calculated"
+                    }
+                  },
+                  "example": {
+                    "status": "success",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid transfer ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid transfer ID."
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Starting Corgea Scan"
+        ],
+        "summary": "Continue Scan Upload",
+        "description": "Continue uploading chunks for an existing scan",
+        "operationId": "continueScanUpload",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The transfer ID from the initial scan request"
+          },
+          {
+            "name": "Upload-Offset",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 0
+            },
+            "description": "Current byte offset of the upload"
+          },
+          {
+            "name": "Upload-Length",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1024
+            },
+            "description": "Total size of the file in bytes"
+          },
+          {
+            "name": "Upload-Name",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Example Name"
+            },
+            "description": "Name of the file being uploaded"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "chunk_data"
+                ],
+                "properties": {
+                  "chunk_data": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The next chunk of data for the scan",
+                    "example": "Example data"
+                  },
+                  "project_name": {
+                    "type": "string",
+                    "example": "Example Name"
+                  },
+                  "branch": {
+                    "type": "string",
+                    "example": "main"
+                  },
+                  "repo_url": {
+                    "type": "string",
+                    "example": "https://api.example.com/v1/resource"
+                  },
+                  "sha": {
+                    "type": "string",
+                    "example": "abc123def456789"
+                  },
+                  "partial_scan": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "files_to_scan": {
+                    "type": "string",
+                    "description": "Comma-separated list of files to scan",
+                    "example": "to-value"
+                  }
+                },
+                "example": {
+                  "chunk_data": "Example data",
+                  "project_name": "Example Name",
+                  "branch": "main",
+                  "repo_url": "https://api.example.com/v1/resource",
+                  "sha": "abc123def456789",
+                  "partial_scan": true,
+                  "files_to_scan": "to-value"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Chunk uploaded successfully",
+            "headers": {
+              "Upload-Offset": {
+                "schema": {
+                  "type": "integer",
+                  "example": 0
+                },
+                "description": "Current upload offset after this chunk"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "transfer_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "success"
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Chunk uploaded successfully."
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "description": "Returned when upload is complete",
+                      "properties": {
+                        "scan_id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "example": "1a5afaa3-72ac-458f-a492-ac40ffc88e76"
+                        },
+                        "status": {
+                          "type": "string",
+                          "example": "success"
+                        },
+                        "message": {
+                          "type": "string",
+                          "example": "Chunk uploaded successfully."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid request: 'chunk_data' file not found."
+                    },
+                    "internal_detail": {
+                      "type": "string",
+                      "example": "Detailed information about this item."
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message.",
+                    "internal_detail": "Detailed information about this item."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Permission denied"
+                    }
+                  },
+                  "example": {
+                    "error": "example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan-upload": {
+      "post": {
+        "tags": [
+          "Uploading 3rd Party Scan"
+        ],
+        "summary": "Upload Scan",
+        "description": "Upload a completed scan report from CLI tools. This endpoint receives pre-generated scan results from Semgrep, Snyk, Checkmarx, CodeQL, and Fortify and integrates them into the system.",
+        "operationId": "scanUpload",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The ID of the run associated with the scan report"
+          },
+          {
+            "name": "engine",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "checkmarx",
+                "codeql",
+                "fortify",
+                "semgrep",
+                "snyk"
+              ],
+              "example": "checkmarx"
+            },
+            "description": "The engine used for the scan"
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "The name of the project"
+          },
+          {
+            "name": "repo_data",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "my-org/my-repo"
+            },
+            "description": "Base64-encoded JSON string containing repository information (branch_name, integration_url, etc.)"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The scan report content as UTF-8 text (typically SARIF or JSON format)",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "example": "Example body content."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scan report uploaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "invalid content"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/code-upload": {
+      "post": {
+        "tags": [
+          "Uploading 3rd Party Scan"
+        ],
+        "summary": "Upload Source Code File",
+        "description": "Upload individual source code files for a specific scan run. This is used to upload the actual source files that will be analyzed.",
+        "operationId": "codeUpload",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The scan run ID associated with this file"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "/path/to/file.txt"
+            },
+            "description": "The repository path of the file being uploaded"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The source code file to upload",
+                    "example": "/path/to/file"
+                  }
+                },
+                "example": {
+                  "file": "/path/to/file"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Source code file uploaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "example": {
+                    "status": "ok"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "missing run_id"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                },
+                "examples": {
+                  "missing_run_id": {
+                    "summary": "Missing run_id parameter",
+                    "value": {
+                      "status": "missing run_id"
+                    }
+                  },
+                  "missing_path": {
+                    "summary": "Missing path parameter",
+                    "value": {
+                      "status": "missing path"
+                    }
+                  },
+                  "no_file_provided": {
+                    "summary": "No file uploaded",
+                    "value": {
+                      "status": "no_file_provided"
+                    }
+                  },
+                  "invalid_content": {
+                    "summary": "File content validation failed",
+                    "value": {
+                      "status": "invalid content"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ci-data-upload": {
+      "post": {
+        "tags": [
+          "Uploading 3rd Party Scan"
+        ],
+        "summary": "Upload CI/CD Data",
+        "description": "Upload CI/CD pipeline metadata and context information for a specific scan run.",
+        "operationId": "ciDataUpload",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The scan run ID associated with this CI data"
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "linux"
+            },
+            "description": "The CI/CD platform name (e.g., jenkins, github-actions, gitlab-ci)"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "CI/CD pipeline metadata and context information",
+                "additionalProperties": true,
+                "example": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "CI data uploaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "example": {
+                    "status": "ok"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - JSON parsing error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid JSON format"
+                    }
+                  },
+                  "example": {
+                    "status": "active",
+                    "message": "An example message."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Scan not found for the provided run_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "unable to find scan associated to this run id"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/git-config-upload": {
+      "post": {
+        "tags": [
+          "Uploading 3rd Party Scan"
+        ],
+        "summary": "Upload Git Config",
+        "description": "Upload Git configuration data for a specific scan run to help with repository URL parsing and analysis.",
+        "operationId": "gitConfigUpload",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "12345678-1234-1234-1234-123456789abc"
+            },
+            "description": "The scan run ID associated with this Git configuration"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Raw Git configuration data as UTF-8 text",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string",
+                "example": "Example body content."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Git config uploaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "example": {
+                    "status": "ok"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "missing run_id"
+                    }
+                  },
+                  "example": {
+                    "status": "active"
+                  }
+                },
+                "examples": {
+                  "missing_run_id": {
+                    "summary": "Missing run_id parameter",
+                    "value": {
+                      "status": "missing run_id"
+                    }
+                  },
+                  "invalid_content": {
+                    "summary": "Content validation failed",
+                    "value": {
+                      "status": "invalid content"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Issue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "12345678-1234-1234-1234-123456789abc"
+          },
+          "classification": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "CWE-123"
+              },
+              "name": {
+                "type": "string",
+                "example": "Vulnerability Name"
+              },
+              "description": {
+                "type": "string",
+                "example": "This is an example description."
+              }
+            },
+            "example": {
+              "id": "12345678-1234-1234-1234-123456789abc",
+              "name": "Example Name",
+              "description": "This is an example description."
+            }
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "example": "critical"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "fixed",
+              "accepted_risk",
+              "false_positive"
+            ],
+            "example": "open"
+          },
+          "sla_status": {
+            "type": "string",
+            "enum": [
+              "on_track",
+              "due",
+              "overdue"
+            ],
+            "example": "on_track"
+          },
+          "location": {
+            "$ref": "#/components/schemas/IssueLocation"
+          },
+          "auto_triage": {
+            "$ref": "#/components/schemas/AutoTriage"
+          },
+          "auto_fix_suggestion": {
+            "$ref": "#/components/schemas/AutoFixSuggestion"
+          },
+          "scanner_metadata": {
+            "type": "object",
+            "description": "Scanner-provided metadata attached to the issue.",
+            "additionalProperties": {
+              "type": "string",
+              "example": "example"
+            },
+            "example": {}
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "classification": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Example Name",
+            "description": "This is an example description."
+          },
+          "urgency": "critical",
+          "created_at": "2024-01-15T10:30:00Z",
+          "status": "open",
+          "sla_status": "on_track",
+          "location": "2024-01-15T10:30:00Z",
+          "auto_triage": "to-value",
+          "auto_fix_suggestion": "to-value",
+          "scanner_metadata": {}
+        }
+      },
+      "IssueDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "12345678-1234-1234-1234-123456789abc"
+          },
+          "scan_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "12345678-1234-1234-1234-123456789abc"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "fixed",
+              "accepted_risk",
+              "false_positive"
+            ],
+            "example": "open"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "example": "critical"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "classification": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "CWE-123"
+              },
+              "name": {
+                "type": "string",
+                "example": "Vulnerability Name"
+              },
+              "description": {
+                "type": "string",
+                "example": "This is an example description."
+              }
+            },
+            "example": {
+              "id": "12345678-1234-1234-1234-123456789abc",
+              "name": "Example Name",
+              "description": "This is an example description."
+            }
+          },
+          "location": {
+            "$ref": "#/components/schemas/IssueLocation"
+          },
+          "details": {
+            "type": "object",
+            "properties": {
+              "explanation": {
+                "type": "string",
+                "example": "pro"
+              }
+            },
+            "example": {
+              "explanation": "pro"
+            }
+          },
+          "auto_triage": {
+            "$ref": "#/components/schemas/AutoTriage"
+          },
+          "auto_fix_suggestion": {
+            "$ref": "#/components/schemas/AutoFixSuggestion"
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "scan_id": "12345678-1234-1234-1234-123456789abc",
+          "status": "open",
+          "urgency": "critical",
+          "created_at": "2024-01-15T10:30:00Z",
+          "classification": {
+            "id": "12345678-1234-1234-1234-123456789abc",
+            "name": "Example Name",
+            "description": "This is an example description."
+          },
+          "location": "2024-01-15T10:30:00Z",
+          "details": {
+            "explanation": "pro"
+          },
+          "auto_triage": "to-value",
+          "auto_fix_suggestion": "to-value"
+        }
+      },
+      "IssueLocation": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Example Name"
+              },
+              "language": {
+                "type": "string",
+                "example": "en"
+              },
+              "path": {
+                "type": "string",
+                "example": "/path/to/file.txt"
+              }
+            },
+            "example": {
+              "name": "Example Name",
+              "language": "en",
+              "path": "/path/to/file.txt"
+            }
+          },
+          "project": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Example Name"
+              },
+              "branch": {
+                "type": "string",
+                "example": "main"
+              },
+              "git_sha": {
+                "type": "string",
+                "example": "abc123def456789"
+              }
+            },
+            "example": {
+              "name": "Example Name",
+              "branch": "main",
+              "git_sha": "abc123def456789"
+            }
+          },
+          "line_number": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        "example": {
+          "file": {
+            "name": "Example Name",
+            "language": "en",
+            "path": "/path/to/file.txt"
+          },
+          "project": {
+            "name": "Example Name",
+            "branch": "main",
+            "git_sha": "abc123def456789"
+          },
+          "line_number": 1
+        }
+      },
+      "AutoTriage": {
+        "type": "object",
+        "properties": {
+          "false_positive_detection": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "false_positive",
+                  "pending"
+                ],
+                "example": "valid"
+              },
+              "reasoning": {
+                "type": "string",
+                "example": "Example reason for this action."
+              }
+            },
+            "example": {
+              "status": "valid",
+              "reasoning": "Example reason for this action."
+            }
+          }
+        },
+        "example": {
+          "false_positive_detection": {
+            "status": "valid",
+            "reasoning": "Example reason for this action."
+          }
+        }
+      },
+      "AutoFixSuggestion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "12345678-1234-1234-1234-123456789abc"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "fix_available",
+              "fix_not_available",
+              "pending"
+            ],
+            "example": "fix_available"
+          },
+          "patch": {
+            "type": "object",
+            "properties": {
+              "diff": {
+                "type": "string",
+                "description": "Unified diff format patch",
+                "example": "example"
+              },
+              "explanation": {
+                "type": "string",
+                "description": "Explanation of how the fix addresses the vulnerability",
+                "example": "pro"
+              }
+            },
+            "example": {
+              "diff": "example",
+              "explanation": "pro"
+            }
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "status": "fix_available",
+          "patch": {
+            "diff": "example",
+            "explanation": "pro"
+          }
+        }
+      },
+      "SCAIssue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "12345678-1234-1234-1234-123456789abc"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "description": {
+            "type": "string",
+            "example": "This is an example description."
+          },
+          "details": {
+            "type": "string",
+            "example": "Detailed information about this item."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "example": "critical"
+          },
+          "cve": {
+            "type": "string",
+            "description": "CVE identifier if available",
+            "example": "CVE-2024-1234"
+          },
+          "package": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Example Name"
+              },
+              "version": {
+                "type": "string",
+                "example": "1.0.0"
+              },
+              "ecosystem": {
+                "type": "string",
+                "example": "Linux"
+              },
+              "fix_version": {
+                "type": "string",
+                "description": "Version that fixes the vulnerability",
+                "example": "1.0.0"
+              }
+            },
+            "example": {
+              "name": "Example Name",
+              "version": "1.0.0",
+              "ecosystem": "Linux",
+              "fix_version": "1.0.0"
+            }
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file containing the vulnerable package",
+                "example": "/path/to/file.txt"
+              }
+            },
+            "example": {
+              "path": "/path/to/file.txt"
+            }
+          }
+        },
+        "example": {
+          "id": "12345678-1234-1234-1234-123456789abc",
+          "created_at": "2024-01-15T10:30:00Z",
+          "description": "This is an example description.",
+          "details": "Detailed information about this item.",
+          "severity": "critical",
+          "cve": "CVE-2024-1234",
+          "package": {
+            "name": "Example Name",
+            "version": "1.0.0",
+            "ecosystem": "Linux",
+            "fix_version": "1.0.0"
+          },
+          "location": {
+            "path": "/path/to/file.txt"
+          }
+        }
+      },
+      "BlockingRule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 12345
+          },
+          "name": {
+            "type": "string",
+            "example": "Example Name"
+          },
+          "description": {
+            "type": "string",
+            "example": "This is an example description."
+          },
+          "urgencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+              ],
+              "example": "critical"
+            },
+            "example": [
+              "critical"
+            ]
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "example"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "example"
+            },
+            "example": [
+              "example"
+            ]
+          },
+          "project_tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "Project tags that scope this blocking rule",
+            "example": [
+              "example"
+            ]
+          },
+          "active": {
+            "type": "boolean",
+            "example": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          }
+        },
+        "example": {
+          "id": 12345,
+          "name": "Example Name",
+          "description": "This is an example description.",
+          "urgencies": [
+            "critical"
+          ],
+          "classifications": [
+            "example"
+          ],
+          "projects": [
+            "example"
+          ],
+          "project_tags": [
+            "example"
+          ],
+          "active": true,
+          "created_at": "2024-01-15T10:30:00Z",
+          "updated_at": "2024-01-15T10:30:00Z"
+        }
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 12345
+          },
+          "name": {
+            "type": "string",
+            "example": "Example Name"
+          },
+          "description": {
+            "type": "string",
+            "example": "This is an example description."
+          },
+          "repo_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "The repository URL associated with the project, when available",
+            "example": "https://api.example.com/v1/resource"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "example"
+            },
+            "description": "List of tags associated with the project",
+            "example": [
+              "example"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-01-15T10:30:00Z"
+          }
+        },
+        "example": {
+          "id": 12345,
+          "name": "Example Name",
+          "description": "This is an example description.",
+          "repo_url": "https://api.example.com/v1/resource",
+          "tags": [
+            "example"
+          ],
+          "created_at": "2024-01-15T10:30:00Z"
+        }
+      }
+    },
+    "securitySchemes": {
+      "CorgeaToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "CORGEA-TOKEN",
+        "description": "API key for authentication"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "OAuth2 access token (JWT) in the Authorization header"
+      }
+    }
+  }
+}

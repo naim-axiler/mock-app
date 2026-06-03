@@ -1,0 +1,113 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "tenable_vm",
+  "port": 3007,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "vulns/export",
+      "enabled": true,
+      "endpoint": "vulns/export",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/tenable_vm.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "d3702dca-cbf0-4fb3-8717-fb989a1e005a"
+        }
+      ],
+      "type": "http",
+      "uuid": "df8135ee-b7f2-42f1-82c4-d3383f869d4e"
+    },
+    {
+      "documentation": "vulns/export/mock-export-001/status",
+      "enabled": true,
+      "endpoint": "vulns/export/mock-export-001/status",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "{\n  \"chunks_available\": [\n    0\n  ],\n  \"status\": \"FINISHED\",\n  \"uuid\": \"mock-export-001\"\n}",
+          "bodyType": "INLINE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "0a9de109-9872-4083-9fa2-41f9373217da"
+        }
+      ],
+      "type": "http",
+      "uuid": "999afd44-8a1f-40ef-bb14-f2a2caf333a9"
+    },
+    {
+      "documentation": "vulns/export/mock-export-001/chunks/0",
+      "enabled": true,
+      "endpoint": "vulns/export/mock-export-001/chunks/0",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/tenable_vm_chunks.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "f5458708-68df-4165-a926-42dfa9dbd49d"
+        }
+      ],
+      "type": "http",
+      "uuid": "a5b78433-9646-41b2-bf2d-64b3b5287418"
+    }
+  ],
+  "uuid": "6a0fbf2d-625d-4336-8346-4db27223b6bc"
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Go
+/mock/generator/generator
+*.exe
+*.test
+*.out
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Secrets
+.env
+*.env.local
+
+# Project-specific backups
+*.bak
+mockoon/environments.bak/
+
+# Generated artifacts
+mockoon/generated/
+
+# Deprecated files
+*.deprecated

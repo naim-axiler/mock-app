@@ -1,0 +1,47 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "probely",
+  "port": 3008,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "findings/",
+      "enabled": true,
+      "endpoint": "findings/",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/probely.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "5f93c6af-2df6-455b-9c96-f40f77d38331"
+        }
+      ],
+      "type": "http",
+      "uuid": "0cdab04d-dfdc-4f9c-b21c-68e8994fa3f5"
+    }
+  ],
+  "uuid": "5873b20a-9ecb-4f08-837f-45be60ee109a"
+}

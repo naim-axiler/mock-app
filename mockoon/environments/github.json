@@ -1,0 +1,113 @@
+{
+  "uuid": "gh000001-0000-4000-8000-000000000001",
+  "lastMigration": 33,
+  "name": "github",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3018,
+  "hostname": "",
+  "routes": [
+    {
+      "uuid": "gh000002-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "List code scanning alerts",
+      "method": "get",
+      "endpoint": "repos/:owner/:repo/code-scanning/alerts",
+      "responses": [
+        {
+          "uuid": "gh000003-0000-4000-8000-000000000003",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/github_code_scanning.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "gh000004-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "List Dependabot alerts",
+      "method": "get",
+      "endpoint": "repos/:owner/:repo/dependabot/alerts",
+      "responses": [
+        {
+          "uuid": "gh000005-0000-4000-8000-000000000005",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/github_dependabot.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "gh000006-0000-4000-8000-000000000006",
+      "type": "http",
+      "documentation": "List secret scanning alerts",
+      "method": "get",
+      "endpoint": "repos/:owner/:repo/secret-scanning/alerts",
+      "responses": [
+        {
+          "uuid": "gh000007-0000-4000-8000-000000000007",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/github_secret_scanning.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "proxyMode": false,
+  "cors": true,
+  "headers": []
+}

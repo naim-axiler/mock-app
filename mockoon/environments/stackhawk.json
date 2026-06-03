@@ -1,0 +1,146 @@
+{
+  "uuid": "e1000001-0000-4000-8000-000000000001",
+  "lastMigration": 33,
+  "name": "stackhawk",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3010,
+  "hostname": "",
+  "routes": [
+    {
+      "uuid": "e1000002-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "Health probe",
+      "method": "get",
+      "endpoint": "",
+      "responses": [
+        {
+          "uuid": "e1000003-0000-4000-8000-000000000003",
+          "body": "{\"status\":\"ok\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "root",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e1000004-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "Health probe",
+      "method": "get",
+      "endpoint": "health",
+      "responses": [
+        {
+          "uuid": "e1000005-0000-4000-8000-000000000005",
+          "body": "{\"status\":\"ok\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "health",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e1000006-0000-4000-8000-000000000006",
+      "type": "http",
+      "documentation": "List findings (pull ingest)",
+      "method": "get",
+      "endpoint": "api/v1/findings",
+      "responses": [
+        {
+          "uuid": "e1000007-0000-4000-8000-000000000007",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/stackhawk.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e1000008-0000-4000-8000-000000000008",
+      "type": "http",
+      "documentation": "Sample scanCompleted webhook payload",
+      "method": "get",
+      "endpoint": "api/v1/findings/sample-webhook",
+      "responses": [
+        {
+          "uuid": "e1000009-0000-4000-8000-000000000009",
+          "body": "{\"service\":\"StackHawk\",\"scanCompleted\":{\"scan\":{\"id\":\"21a4f2da-740b-40d9-9557-696d8aca6a76\",\"status\":\"COMPLETED\",\"application\":\"Contosso\"},\"findings\":[{\"pluginId\":\"10106\",\"pluginName\":\"HTTP Only Site\",\"severity\":\"Medium\",\"host\":\"http://localhost:8080\",\"paths\":[{\"path\":\"/test\",\"method\":\"GET\",\"status\":\"FALSE_POSITIVE\"}],\"totalCount\":1,\"findingURL\":\"https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10106\"},{\"pluginId\":\"10021\",\"pluginName\":\"X-Content-Type-Options Header Missing\",\"severity\":\"Low\",\"host\":\"http://localhost:8080\",\"paths\":[{\"path\":\"/\",\"method\":\"GET\",\"status\":\"NEW\"}],\"totalCount\":1,\"findingURL\":\"https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10021\"}]}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "sample-webhook",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "proxyMode": false,
+  "cors": true,
+  "headers": []
+}

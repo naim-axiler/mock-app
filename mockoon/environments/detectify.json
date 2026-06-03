@@ -1,0 +1,47 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "detectify",
+  "port": 3009,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "rest/v3/breaches",
+      "enabled": true,
+      "endpoint": "rest/v3/breaches",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/detectify_breaches.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "4cb5c980-8334-403f-a420-e9656bc40f09"
+        }
+      ],
+      "type": "http",
+      "uuid": "9a03f30f-5aac-4c2c-8888-a4cba6af31eb"
+    }
+  ],
+  "uuid": "59011175-7c08-4fce-8a62-dc4b63760adb"
+}

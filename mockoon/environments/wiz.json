@@ -1,0 +1,151 @@
+{
+  "uuid": "d1000001-0000-4000-8000-000000000001",
+  "lastMigration": 33,
+  "name": "wiz",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3011,
+  "hostname": "",
+  "routes": [
+    {
+      "uuid": "d1000002-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "OAuth2 client credentials",
+      "method": "post",
+      "endpoint": "oauth/token",
+      "responses": [
+        {
+          "uuid": "d1000003-0000-4000-8000-000000000003",
+          "body": "{\"access_token\":\"mock-wiz-access-token\",\"token_type\":\"Bearer\",\"expires_in\":3600}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "d1000004-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "GraphQL — vulnerability findings",
+      "method": "post",
+      "endpoint": "graphql",
+      "responses": [
+        {
+          "uuid": "d1000005-0000-4000-8000-000000000005",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Vulnerabilities",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/wiz_vulnerabilityFindings.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "includes",
+              "value": "vulnerabilityFindings",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false
+        },
+        {
+          "uuid": "d1000006-0000-4000-8000-000000000006",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Configuration",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/wiz_configurationFindings.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "includes",
+              "value": "configurationFindings",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false
+        },
+        {
+          "uuid": "d1000007-0000-4000-8000-000000000007",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Issues",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/wiz_issues.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "includes",
+              "value": "issues(first",
+              "invert": false
+            },
+            {
+              "target": "body",
+              "modifier": "includes",
+              "value": "WizIssues",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "proxyMode": false,
+  "cors": true,
+  "headers": []
+}

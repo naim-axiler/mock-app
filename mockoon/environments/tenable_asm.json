@@ -1,0 +1,47 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "tenable_asm",
+  "port": 3015,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "inventory",
+      "enabled": true,
+      "endpoint": "inventory",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/tenable_asm_inventory.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "dad0ff41-140c-4bc4-8738-fc1aa8ef0b50"
+        }
+      ],
+      "type": "http",
+      "uuid": "130298e6-8bf8-44ca-ac80-450ca969d11c"
+    }
+  ],
+  "uuid": "c9bcbd6f-f7dd-410a-9970-dcf66e5c0410"
+}

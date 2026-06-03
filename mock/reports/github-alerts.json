@@ -1,0 +1,918 @@
+{
+  "code_scanning": [
+    {
+      "number": 1,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "sqli",
+        "severity": "error",
+        "description": "User-controlled data used in SQL query without parameterization",
+        "full_description": "User-controlled data used in SQL query without parameterization",
+        "tags": [
+          "security",
+          "external/cwe/cwe-89"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "User-controlled data used in SQL query without parameterization"
+        },
+        "location": {
+          "path": "src/handlers/payment.go",
+          "start_line": 45,
+          "end_line": 67,
+          "start_column": 12,
+          "end_column": 45
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/payment-service/security/code-scanning/1/instances",
+      "html_url": "https://github.com/acme-corp/payment-service/security/code-scanning/1"
+    },
+    {
+      "number": 2,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "dangerously-set-inner-html",
+        "severity": "error",
+        "description": "User input rendered directly into HTML without sanitization",
+        "full_description": "User input rendered directly into HTML without sanitization",
+        "tags": [
+          "security",
+          "external/cwe/cwe-79"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "User input rendered directly into HTML without sanitization"
+        },
+        "location": {
+          "path": "src/components/UserProfile.jsx",
+          "start_line": 23,
+          "end_line": 41,
+          "start_column": 8,
+          "end_column": 42
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/web-frontend/security/code-scanning/2/instances",
+      "html_url": "https://github.com/acme-corp/web-frontend/security/code-scanning/2"
+    },
+    {
+      "number": 3,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "hardcoded-credentials",
+        "severity": "warning",
+        "description": "Hardcoded database password in configuration file",
+        "full_description": "Hardcoded database password in configuration file",
+        "tags": [
+          "security",
+          "external/cwe/cwe-798"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "Hardcoded database password in configuration file"
+        },
+        "location": {
+          "path": "config/database.yml",
+          "start_line": 12,
+          "end_line": 14,
+          "start_column": 1,
+          "end_column": 64
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/payment-service/security/code-scanning/3/instances",
+      "html_url": "https://github.com/acme-corp/payment-service/security/code-scanning/3"
+    },
+    {
+      "number": 4,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "path-traversal",
+        "severity": "warning",
+        "description": "Path parameter used in file system access without validation",
+        "full_description": "Path parameter used in file system access without validation",
+        "tags": [
+          "security",
+          "external/cwe/cwe-22"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "Path parameter used in file system access without validation"
+        },
+        "location": {
+          "path": "src/handlers/payment.go",
+          "start_line": 120,
+          "end_line": 135,
+          "start_column": 18,
+          "end_column": 52
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/payment-service/security/code-scanning/4/instances",
+      "html_url": "https://github.com/acme-corp/payment-service/security/code-scanning/4"
+    },
+    {
+      "number": 5,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "deserialization",
+        "severity": "error",
+        "description": "Untrusted data deserialization detected in payment processing",
+        "full_description": "Untrusted data deserialization detected in payment processing",
+        "tags": [
+          "security",
+          "external/cwe/cwe-502"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "Untrusted data deserialization detected in payment processing"
+        },
+        "location": {
+          "path": "src/handlers/payment.go",
+          "start_line": 200,
+          "end_line": 215,
+          "start_column": 5,
+          "end_column": 38
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/payment-service/security/code-scanning/5/instances",
+      "html_url": "https://github.com/acme-corp/payment-service/security/code-scanning/5"
+    },
+    {
+      "number": 6,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "request",
+        "severity": "error",
+        "description": "Server-side request forgery via user-controlled URL",
+        "full_description": "Server-side request forgery via user-controlled URL",
+        "tags": [
+          "security",
+          "external/cwe/cwe-918"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "Server-side request forgery via user-controlled URL"
+        },
+        "location": {
+          "path": "src/services/proxy.js",
+          "start_line": 34,
+          "end_line": 52,
+          "start_column": 10,
+          "end_column": 45
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/customer-api/security/code-scanning/6/instances",
+      "html_url": "https://github.com/acme-corp/customer-api/security/code-scanning/6"
+    },
+    {
+      "number": 7,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "weak-secret",
+        "severity": "warning",
+        "description": "Weak JWT signing key allows token forgery",
+        "full_description": "Weak JWT signing key allows token forgery",
+        "tags": [
+          "security",
+          "external/cwe/cwe-798"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "Weak JWT signing key allows token forgery"
+        },
+        "location": {
+          "path": "src/utils/auth.js",
+          "start_line": 88,
+          "end_line": 95,
+          "start_column": 15,
+          "end_column": 42
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/customer-api/security/code-scanning/7/instances",
+      "html_url": "https://github.com/acme-corp/customer-api/security/code-scanning/7"
+    },
+    {
+      "number": 8,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "fixed_at": null,
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "rule": {
+        "id": "url-param",
+        "severity": "warning",
+        "description": "Insecure direct object reference via URL parameter",
+        "full_description": "Insecure direct object reference via URL parameter",
+        "tags": [
+          "security",
+          "external/cwe/cwe-639"
+        ]
+      },
+      "tool": {
+        "name": "CodeQL",
+        "version": "2.15.0"
+      },
+      "most_recent_instance": {
+        "ref": "refs/heads/main",
+        "analysis_key": ".github/workflows/codeql.yml:analyze",
+        "environment": "",
+        "category": ".github/workflows/codeql.yml:analyze",
+        "state": "open",
+        "commit_sha": "abc123def456789012345678901234567890abcd",
+        "message": {
+          "text": "Insecure direct object reference via URL parameter"
+        },
+        "location": {
+          "path": "src/handlers/payment.go",
+          "start_line": 250,
+          "end_line": 265,
+          "start_column": 8,
+          "end_column": 35
+        },
+        "classifications": [
+          "security"
+        ]
+      },
+      "instances_url": "https://github.com/acme-corp/payment-service/security/code-scanning/8/instances",
+      "html_url": "https://github.com/acme-corp/payment-service/security/code-scanning/8"
+    }
+  ],
+  "dependabot": [
+    {
+      "number": 1,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "maven",
+          "name": "log4j-core"
+        },
+        "manifest_path": "payment-service/pom.xml",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20214",
+        "cve_id": "CVE-2021-44228",
+        "summary": "log4j-core 2.14.0: CVE-2021-44228",
+        "description": "Apache Log4j remote code execution via JNDI lookup.",
+        "severity": "critical",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 9.8
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-502",
+            "name": "CWE-502 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "maven",
+          "name": "log4j-core"
+        },
+        "severity": "critical",
+        "vulnerable_version_range": "<= 2.14.0",
+        "first_patched_version": {
+          "identifier": "2.17.1"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/payment-service/dependabot/alerts/1",
+      "html_url": "https://github.com/acme-corp/payment-service/security/dependabot/1"
+    },
+    {
+      "number": 2,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "npm",
+          "name": "express"
+        },
+        "manifest_path": "customer-api/package.json",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20222",
+        "cve_id": "CVE-2022-22965",
+        "summary": "express 4.18.1: CVE-2022-22965",
+        "description": "SQL injection in Express.js query parser when processing nested parameters.",
+        "severity": "high",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 8.2
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-89",
+            "name": "CWE-89 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "npm",
+          "name": "express"
+        },
+        "severity": "high",
+        "vulnerable_version_range": "<= 4.18.1",
+        "first_patched_version": {
+          "identifier": "4.18.3"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/customer-api/dependabot/alerts/2",
+      "html_url": "https://github.com/acme-corp/customer-api/security/dependabot/2"
+    },
+    {
+      "number": 3,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "npm",
+          "name": "react-dom"
+        },
+        "manifest_path": "web-frontend/package.json",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20214",
+        "cve_id": "CVE-2021-45046",
+        "summary": "react-dom 17.0.1: CVE-2021-45046",
+        "description": "XSS in React DOM when user data passed to dangerouslySetInnerHTML.",
+        "severity": "medium",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 6.5
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-79",
+            "name": "CWE-79 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "npm",
+          "name": "react-dom"
+        },
+        "severity": "medium",
+        "vulnerable_version_range": "<= 17.0.1",
+        "first_patched_version": {
+          "identifier": "17.0.2"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/web-frontend/dependabot/alerts/3",
+      "html_url": "https://github.com/acme-corp/web-frontend/security/dependabot/3"
+    },
+    {
+      "number": 4,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "native",
+          "name": "openssl"
+        },
+        "manifest_path": "payment-service/go.mod",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20230",
+        "cve_id": "CVE-2023-0286",
+        "summary": "openssl 1.1.1k: CVE-2023-0286",
+        "description": "OpenSSL fails to properly validate TLS certificates.",
+        "severity": "high",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 7.5
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-295",
+            "name": "CWE-295 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-0286"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "native",
+          "name": "openssl"
+        },
+        "severity": "high",
+        "vulnerable_version_range": "<= 1.1.1k",
+        "first_patched_version": {
+          "identifier": "1.1.1n"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/payment-service/dependabot/alerts/4",
+      "html_url": "https://github.com/acme-corp/payment-service/security/dependabot/4"
+    },
+    {
+      "number": 5,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "npm",
+          "name": "multer"
+        },
+        "manifest_path": "customer-api/package.json",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20233",
+        "cve_id": "CVE-2023-38408",
+        "summary": "multer 1.4.2: CVE-2023-38408",
+        "description": "Path traversal in file upload handler allowing directory traversal.",
+        "severity": "critical",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 9.1
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-22",
+            "name": "CWE-22 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-38408"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "npm",
+          "name": "multer"
+        },
+        "severity": "critical",
+        "vulnerable_version_range": "<= 1.4.2",
+        "first_patched_version": {
+          "identifier": "1.4.4"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/customer-api/dependabot/alerts/5",
+      "html_url": "https://github.com/acme-corp/customer-api/security/dependabot/5"
+    },
+    {
+      "number": 6,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "native",
+          "name": "glibc"
+        },
+        "manifest_path": "admin-panel/go.mod",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20234",
+        "cve_id": "CVE-2023-4911",
+        "summary": "glibc 2.35: CVE-2023-4911",
+        "description": "Buffer overflow in glibc dynamic loader via malicious LD_PRELOAD.",
+        "severity": "high",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 7.8
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-787",
+            "name": "CWE-787 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4911"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "native",
+          "name": "glibc"
+        },
+        "severity": "high",
+        "vulnerable_version_range": "<= 2.35",
+        "first_patched_version": {
+          "identifier": "2.36"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/admin-panel/dependabot/alerts/6",
+      "html_url": "https://github.com/acme-corp/admin-panel/security/dependabot/6"
+    },
+    {
+      "number": 7,
+      "created_at": "2026-04-22T04:59:00Z",
+      "updated_at": "2026-05-25T16:00:00Z",
+      "state": "open",
+      "dismissed_at": null,
+      "dismissed_reason": null,
+      "dismissed_comment": null,
+      "fixed_at": null,
+      "auto_dismissed_at": null,
+      "dependency": {
+        "package": {
+          "ecosystem": "maven",
+          "name": "tomcat-embed-core"
+        },
+        "manifest_path": "analytics-platform/pom.xml",
+        "scope": "runtime"
+      },
+      "security_advisory": {
+        "ghsa_id": "GHSA-cve20242",
+        "cve_id": "CVE-2024-21733",
+        "summary": "tomcat-embed-core 9.0.65: CVE-2024-21733",
+        "description": "Improper input validation in Tomcat HTTP request parsing.",
+        "severity": "medium",
+        "cvss": {
+          "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "score": 5.3
+        },
+        "cwes": [
+          {
+            "cwe_id": "CWE-20",
+            "name": "CWE-20 weakness"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21733"
+          }
+        ],
+        "published_at": "2026-03-20T06:00:00Z",
+        "updated_at": "2026-05-25T16:00:00Z",
+        "withdrawn_at": null
+      },
+      "security_vulnerability": {
+        "package": {
+          "ecosystem": "maven",
+          "name": "tomcat-embed-core"
+        },
+        "severity": "medium",
+        "vulnerable_version_range": "<= 9.0.65",
+        "first_patched_version": {
+          "identifier": "9.0.70"
+        }
+      },
+      "url": "https://api.github.com/repos/acme-corp/analytics-platform/dependabot/alerts/7",
+      "html_url": "https://github.com/acme-corp/analytics-platform/security/dependabot/7"
+    }
+  ],
+  "secret_scanning": [
+    {
+      "number": 1,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "resolution": null,
+      "resolved_at": null,
+      "secret_type": "aws_access_key_id",
+      "secret_type_display_name": "AWS Access Key ID",
+      "validity": "valid",
+      "html_url": "https://github.com/acme-corp/payment-service/security/secret-scanning/1",
+      "locations": [
+        {
+          "type": "commit",
+          "details": {
+            "path": "config/database.yml",
+            "start_line": 12,
+            "end_line": 14,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "abc123def456789012345678901234567890abcd",
+            "commit_sha": "abc123def456789012345678901234567890abcd",
+            "commit_url": "https://github.com/acme-corp/payment-service/commit/abc123def456789012345678901234567890abcd"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "resolution": null,
+      "resolved_at": null,
+      "secret_type": "stripe_api_key",
+      "secret_type_display_name": "Stripe API Key",
+      "validity": "valid",
+      "html_url": "https://github.com/acme-corp/payment-service/security/secret-scanning/2",
+      "locations": [
+        {
+          "type": "commit",
+          "details": {
+            "path": "src/handlers/payment.go",
+            "start_line": 45,
+            "end_line": 47,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "1234567890abcdef1234567890abcdef12345678",
+            "commit_sha": "1234567890abcdef1234567890abcdef12345678",
+            "commit_url": "https://github.com/acme-corp/payment-service/commit/1234567890abcdef1234567890abcdef12345678"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "resolution": null,
+      "resolved_at": null,
+      "secret_type": "slack_incoming_webhook_url",
+      "secret_type_display_name": "Slack Webhook URL",
+      "validity": "unknown",
+      "html_url": "https://github.com/acme-corp/web-frontend/security/secret-scanning/3",
+      "locations": [
+        {
+          "type": "commit",
+          "details": {
+            "path": "src/components/UserProfile.jsx",
+            "start_line": 8,
+            "end_line": 10,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "abcdef1234567890abcdef1234567890abcdef12",
+            "commit_sha": "abcdef1234567890abcdef1234567890abcdef12",
+            "commit_url": "https://github.com/acme-corp/web-frontend/commit/abcdef1234567890abcdef1234567890abcdef12"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "resolution": null,
+      "resolved_at": null,
+      "secret_type": "github_personal_access_token",
+      "secret_type_display_name": "GitHub PAT",
+      "validity": "valid",
+      "html_url": "https://github.com/acme-corp/payment-service/security/secret-scanning/4",
+      "locations": [
+        {
+          "type": "commit",
+          "details": {
+            "path": ".github/workflows/deploy.yml",
+            "start_line": 22,
+            "end_line": 24,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "f0e1d2c3b4a59687766554433221100998877665",
+            "commit_sha": "f0e1d2c3b4a59687766554433221100998877665",
+            "commit_url": "https://github.com/acme-corp/payment-service/commit/f0e1d2c3b4a59687766554433221100998877665"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "created_at": "2026-04-15T10:00:00Z",
+      "updated_at": "2026-05-20T14:00:00Z",
+      "state": "open",
+      "resolution": null,
+      "resolved_at": null,
+      "secret_type": "generic_api_key",
+      "secret_type_display_name": "JWT Secret",
+      "validity": "valid",
+      "html_url": "https://github.com/acme-corp/customer-api/security/secret-scanning/5",
+      "locations": [
+        {
+          "type": "commit",
+          "details": {
+            "path": "src/utils/auth.js",
+            "start_line": 15,
+            "end_line": 17,
+            "start_column": 1,
+            "end_column": 64,
+            "blob_sha": "def789abc1234567890123456789012345678901",
+            "commit_sha": "def789abc1234567890123456789012345678901",
+            "commit_url": "https://github.com/acme-corp/customer-api/commit/def789abc1234567890123456789012345678901"
+          }
+        }
+      ]
+    }
+  ]
+}

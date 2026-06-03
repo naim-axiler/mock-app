@@ -1,0 +1,525 @@
+openapi: 3.0.3
+info:
+  title: Cloudflare WAF Firewall Events GraphQL API
+  description: 'OpenAPI specification for querying Cloudflare WAF Firewall Events via the GraphQL Analytics API.
+
+    Based on the documentation at https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-firewall-events/
+
+    '
+  version: 1.0.0
+  contact:
+    name: Cloudflare Developers
+    url: https://developers.cloudflare.com/
+servers:
+- url: https://api.cloudflare.com/client/v4
+  description: Cloudflare API v4
+security:
+- bearerAuth: []
+paths:
+  /graphql:
+    post:
+      summary: GraphQL Analytics API
+      description: 'Query firewall events and analytics data using GraphQL. The single endpoint
+
+        accepts GraphQL queries in the request body for flexible data retrieval.
+
+        '
+      operationId: graphqlQuery
+      tags:
+      - Analytics
+      - WAF
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GraphQLRequest'
+            examples:
+              firewallEvents:
+                summary: Query Firewall Events
+                value:
+                  query: "query ListFirewallEvents($zoneTag: string, $filter: FirewallEventsAdaptiveFilter_InputObject) {\n\
+                    \  viewer {\n    zones(filter: { zoneTag: $zoneTag }) {\n      firewallEventsAdaptive(\n        filter:\
+                    \ $filter\n        limit: 10\n        orderBy: [datetime_DESC]\n      ) {\n        action\n        clientAsn\n\
+                    \        clientCountryName\n        clientIP\n        clientRequestPath\n        clientRequestQuery\n\
+                    \        datetime\n        source\n        userAgent\n      }\n    }\n  }\n}\n"
+                  variables:
+                    zoneTag: <CLOUDFLARE_ZONE_TAG>
+                    filter:
+                      datetime_geq: '2022-07-24T11:00:00Z'
+                      datetime_leq: '2022-07-24T12:00:00Z'
+              settingsQuery:
+                summary: Query Settings Node
+                value:
+                  query: "query FirewallSettings($zoneTag: string) {\n  viewer {\n    zones(filter: { zoneTag: $zoneTag })\
+                    \ {\n      settings {\n        firewallEventsAdaptive {\n          maxDuration\n          maxPageSize\n\
+                    \          notOlderThan\n        }\n        httpRequestsAdaptive {\n          maxDuration\n          maxPageSize\n\
+                    \          notOlderThan\n        }\n      }\n    }\n  }\n}\n"
+                  variables:
+                    zoneTag: <CLOUDFLARE_ZONE_TAG>
+      responses:
+        '200':
+          description: Successful GraphQL query response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLResponse'
+        '400':
+          description: Bad request - invalid query or malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+        '401':
+          description: Unauthorized - invalid or missing API token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+        '403':
+          description: Forbidden - insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Cloudflare API token with Analytics permissions
+      example: Bearer YQSn-xWAQiiEh9qM58wZNnyQS7FUdoqGIUAbrh7T
+  schemas:
+    GraphQLRequest:
+      type: object
+      example:
+        query: 'query ListFirewallEvents($zoneTag: string, $filter: FirewallEventsAdaptiveFilter_InputObject) { viewer { zones(filter:
+          { zoneTag: $zoneTag }) { firewallEventsAdaptive(filter: $filter, limit: 10, orderBy: [datetime_DESC]) { action clientAsn
+          clientCountryName clientIP clientRequestPath clientRequestQuery datetime source userAgent } } } }'
+        variables:
+          zoneTag: 023e105f4ecef8ad9ca31a8372d0c353
+          filter:
+            datetime_geq: '2022-07-24T11:00:00Z'
+            datetime_leq: '2022-07-24T12:00:00Z'
+        operationName: ListFirewallEvents
+      required:
+      - query
+      properties:
+        query:
+          type: string
+          description: The GraphQL query string
+          example: 'query ListFirewallEvents($zoneTag: string, $filter: FirewallEventsAdaptiveFilter_InputObject) { viewer
+            { zones(filter: { zoneTag: $zoneTag }) { firewallEventsAdaptive(filter: $filter, limit: 10, orderBy: [datetime_DESC])
+            { action clientAsn clientCountryName clientIP clientRequestPath clientRequestQuery datetime source userAgent }
+            } } }'
+        variables:
+          type: object
+          description: Variables for the GraphQL query
+          additionalProperties: true
+          example:
+            zoneTag: 023e105f4ecef8ad9ca31a8372d0c353
+            filter:
+              datetime_geq: '2022-07-24T11:00:00Z'
+              datetime_leq: '2022-07-24T12:00:00Z'
+        operationName:
+          type: string
+          description: Optional operation name for the query
+          example: ListFirewallEvents
+    GraphQLResponse:
+      type: object
+      example:
+        data:
+          viewer:
+            zones:
+            - firewallEventsAdaptive:
+              - action: block
+                clientAsn: '15169'
+                clientCountryName: US
+                clientIP: 192.0.2.1
+                clientRequestPath: /api/login
+                clientRequestQuery: ?user=admin
+                datetime: '2022-07-24T11:30:00Z'
+                source: waf
+                userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+        errors: null
+      properties:
+        data:
+          type: object
+          description: Response data matching the query structure
+          example:
+            viewer:
+              zones:
+              - firewallEventsAdaptive:
+                - action: block
+                  clientAsn: '15169'
+                  clientCountryName: US
+                  clientIP: 192.0.2.1
+                  clientRequestPath: /api/login
+                  clientRequestQuery: ?user=admin
+                  datetime: '2022-07-24T11:30:00Z'
+                  source: waf
+                  userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+          properties:
+            viewer:
+              type: object
+              example:
+                zones:
+                - firewallEventsAdaptive:
+                  - action: block
+                    clientAsn: '15169'
+                    clientCountryName: US
+                    clientIP: 192.0.2.1
+                    clientRequestPath: /api/login
+                    clientRequestQuery: ?user=admin
+                    datetime: '2022-07-24T11:30:00Z'
+                    source: waf
+                    userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+              properties:
+                zones:
+                  type: array
+                  items:
+                    type: object
+                    example:
+                      firewallEventsAdaptive:
+                      - action: block
+                        clientAsn: '15169'
+                        clientCountryName: US
+                        clientIP: 192.0.2.1
+                        clientRequestPath: /api/login
+                        clientRequestQuery: ?user=admin
+                        datetime: '2022-07-24T11:30:00Z'
+                        source: waf
+                        userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+                      settings:
+                        firewallEventsAdaptive:
+                          maxDuration: 2678400
+                          maxPageSize: 10000
+                          notOlderThan: 2678400
+                    properties:
+                      firewallEventsAdaptive:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/FirewallEvent'
+                        example:
+                        - action: block
+                          clientAsn: '15169'
+                          clientCountryName: US
+                          clientIP: 192.0.2.1
+                          clientRequestPath: /api/login
+                          clientRequestQuery: ?user=admin
+                          datetime: '2022-07-24T11:30:00Z'
+                          source: waf
+                          userAgent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+                      settings:
+                        $ref: '#/components/schemas/Settings'
+                        example:
+                          firewallEventsAdaptive:
+                            maxDuration: 2678400
+                            maxPageSize: 10000
+                            notOlderThan: 2678400
+                          httpRequestsAdaptive:
+                            maxDuration: 2592000
+                            maxPageSize: 10000
+                            notOlderThan: 2592000
+                  example:
+                  - firewallEventsAdaptive:
+                    - example
+                    settings: '{"key": "value"}'
+        errors:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/GraphQLError'
+          example: null
+    GraphQLErrorResponse:
+      type: object
+      example:
+        data: null
+        errors:
+        - message: cannot request data older than 2678400s
+          path:
+          - viewer
+          - zones
+          extensions:
+            code: BAD_USER_INPUT
+      properties:
+        data:
+          type: object
+          nullable: true
+          example: null
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphQLError'
+          example:
+          - message: cannot request data older than 2678400s
+            path:
+            - viewer
+            - zones
+            extensions:
+              code: BAD_USER_INPUT
+    GraphQLError:
+      type: object
+      example:
+        message: cannot request data older than 2678400s
+        path:
+        - viewer
+        - zones
+        - firewallEventsAdaptive
+        extensions:
+          code: BAD_USER_INPUT
+          timestamp: '2022-07-24T12:00:00Z'
+      properties:
+        message:
+          type: string
+          description: Error message
+          example: cannot request data older than 2678400s
+        path:
+          type: array
+          items:
+            type: string
+            example: example
+          description: Path to the field that caused the error
+          example:
+          - viewer
+          - zones
+          - firewallEventsAdaptive
+        extensions:
+          type: object
+          additionalProperties: true
+          description: Additional error metadata
+          example:
+            code: BAD_USER_INPUT
+            timestamp: '2022-07-24T12:00:00Z'
+    FirewallEvent:
+      type: object
+      description: A single WAF firewall event
+      example:
+        action: log
+        clientAsn: '5089'
+        clientCountryName: GB
+        clientIP: 203.0.113.69
+        clientRequestPath: /%3Cscript%3Ealert()%3C/script%3E
+        clientRequestQuery: ''
+        datetime: '2020-04-24T10:11:24Z'
+        source: waf
+        userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.163
+          Safari/537.36
+      properties:
+        action:
+          type: string
+          description: The action taken on the request (e.g., log, block, challenge)
+          enum:
+          - log
+          - block
+          - challenge
+          - js_challenge
+          - managed_challenge
+          - allow
+          - skip
+          example: log
+        clientAsn:
+          type: string
+          description: Autonomous System Number of the client
+          example: '5089'
+        clientCountryName:
+          type: string
+          description: ISO country code of the client
+          example: GB
+        clientIP:
+          type: string
+          description: IP address of the client
+          format: ipv4
+          example: 203.0.113.69
+        clientRequestPath:
+          type: string
+          description: Request path
+          example: /%3Cscript%3Ealert()%3C/script%3E
+        clientRequestQuery:
+          type: string
+          description: Request query string
+          example: ''
+        datetime:
+          type: string
+          format: date-time
+          description: Timestamp of the event in ISO 8601 format
+          example: '2020-04-24T10:11:24Z'
+        source:
+          type: string
+          description: Source of the firewall event
+          enum:
+          - waf
+          - firewallrules
+          - ratelimit
+          - bot_management
+          - access
+          - ddos
+          example: waf
+        userAgent:
+          type: string
+          description: User agent string of the client
+          example: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.163
+            Safari/537.36
+    FirewallEventsAdaptiveFilter_InputObject:
+      type: object
+      description: Filter object for firewallEventsAdaptive queries
+      example:
+        datetime_geq: '2022-07-24T11:00:00Z'
+        datetime_leq: '2022-07-24T12:00:00Z'
+        action: block
+        clientCountryName: US
+        clientIP: 192.0.2.1
+        source: waf
+      properties:
+        datetime_geq:
+          type: string
+          format: date-time
+          description: Start datetime (inclusive) in ISO 8601 format
+          example: '2022-07-24T11:00:00Z'
+        datetime_leq:
+          type: string
+          format: date-time
+          description: End datetime (inclusive) in ISO 8601 format
+          example: '2022-07-24T12:00:00Z'
+        action:
+          type: string
+          description: Filter by action taken
+          example: block
+        clientCountryName:
+          type: string
+          description: Filter by client country code
+          example: US
+        clientIP:
+          type: string
+          description: Filter by client IP address
+          example: 192.0.2.1
+        source:
+          type: string
+          description: Filter by event source
+          example: waf
+    Settings:
+      type: object
+      description: Dataset settings and limits for the zone
+      example:
+        firewallEventsAdaptive:
+          maxDuration: 2678400
+          maxPageSize: 10000
+          notOlderThan: 2678400
+        httpRequestsAdaptive:
+          maxDuration: 2592000
+          maxPageSize: 10000
+          notOlderThan: 2592000
+      properties:
+        firewallEventsAdaptive:
+          $ref: '#/components/schemas/DatasetSettings'
+          example:
+            maxDuration: 2678400
+            maxPageSize: 10000
+            notOlderThan: 2678400
+        httpRequestsAdaptive:
+          $ref: '#/components/schemas/DatasetSettings'
+          example:
+            maxDuration: 2592000
+            maxPageSize: 10000
+            notOlderThan: 2592000
+    DatasetSettings:
+      type: object
+      description: Configuration limits for an analytics dataset
+      example:
+        maxDuration: 2678400
+        maxPageSize: 10000
+        notOlderThan: 2678400
+      properties:
+        maxDuration:
+          type: integer
+          description: Maximum duration (in seconds) that can be queried in a single request
+          example: 2678400
+        maxPageSize:
+          type: integer
+          description: Maximum number of records returned per page
+          example: 10000
+        notOlderThan:
+          type: integer
+          description: Maximum age (in seconds) of queryable data
+          example: 2678400
+    ZoneFilter_InputObject:
+      type: object
+      description: Filter object for zones
+      example:
+        zoneTag: 023e105f4ecef8ad9ca31a8372d0c353
+      properties:
+        zoneTag:
+          type: string
+          description: The Cloudflare zone tag (zone ID)
+          example: 023e105f4ecef8ad9ca31a8372d0c353
+    Viewer:
+      type: object
+      description: Root viewer object for GraphQL queries
+      example:
+        zones:
+        - firewallEventsAdaptive:
+          - action: challenge
+            clientAsn: '16509'
+            clientCountryName: DE
+            clientIP: 198.51.100.42
+            clientRequestPath: /admin
+            clientRequestQuery: ''
+            datetime: '2022-07-24T11:15:00Z'
+            source: bot_management
+            userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36
+          settings:
+            firewallEventsAdaptive:
+              maxDuration: 2678400
+              maxPageSize: 10000
+              notOlderThan: 2678400
+      properties:
+        zones:
+          type: array
+          items:
+            type: object
+            example:
+              firewallEventsAdaptive:
+              - action: challenge
+                clientAsn: '16509'
+                clientCountryName: DE
+                clientIP: 198.51.100.42
+                clientRequestPath: /admin
+                clientRequestQuery: ''
+                datetime: '2022-07-24T11:15:00Z'
+                source: bot_management
+                userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36
+              settings:
+                firewallEventsAdaptive:
+                  maxDuration: 2678400
+                  maxPageSize: 10000
+                  notOlderThan: 2678400
+            properties:
+              firewallEventsAdaptive:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FirewallEvent'
+                example:
+                - action: challenge
+                  clientAsn: '16509'
+                  clientCountryName: DE
+                  clientIP: 198.51.100.42
+                  clientRequestPath: /admin
+                  clientRequestQuery: ''
+                  datetime: '2022-07-24T11:15:00Z'
+                  source: bot_management
+                  userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36
+              settings:
+                $ref: '#/components/schemas/Settings'
+                example:
+                  firewallEventsAdaptive:
+                    maxDuration: 2678400
+                    maxPageSize: 10000
+                    notOlderThan: 2678400
+                  httpRequestsAdaptive:
+                    maxDuration: 2592000
+                    maxPageSize: 10000
+                    notOlderThan: 2592000
+          example:
+          - firewallEventsAdaptive:
+            - example
+            settings: '{"key": "value"}'

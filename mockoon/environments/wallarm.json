@@ -1,0 +1,47 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "wallarm",
+  "port": 3014,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "v1/objects/attack",
+      "enabled": true,
+      "endpoint": "v1/objects/attack",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/wallarm_attacks.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "bb8a349a-cd5d-4060-a7fb-60a5703ca32d"
+        }
+      ],
+      "type": "http",
+      "uuid": "6c7fc0b2-7480-436f-90dd-56f33479cf37"
+    }
+  ],
+  "uuid": "a4a26b1e-5287-41c9-bde9-8f74c401eeed"
+}

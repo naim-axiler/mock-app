@@ -1,0 +1,113 @@
+{
+  "uuid": "c1000001-0000-4000-8000-000000000001",
+  "lastMigration": 33,
+  "name": "semgrep",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3002,
+  "hostname": "",
+  "routes": [
+    {
+      "uuid": "c1000002-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "Semgrep API ping",
+      "method": "get",
+      "endpoint": "api/v1/ping",
+      "responses": [
+        {
+          "uuid": "c1000003-0000-4000-8000-000000000003",
+          "body": "{\"status\":\"ok\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "c1000004-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "List deployments",
+      "method": "get",
+      "endpoint": "api/v1/deployments",
+      "responses": [
+        {
+          "uuid": "c1000005-0000-4000-8000-000000000005",
+          "body": "{\"data\":[{\"id\":\"demo\",\"type\":\"deployment\",\"attributes\":{\"name\":\"Demo Deployment\",\"slug\":\"demo\"}}]}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "c1000006-0000-4000-8000-000000000006",
+      "type": "http",
+      "documentation": "List findings for deployment",
+      "method": "get",
+      "endpoint": "api/v1/deployments/:deploymentSlug/findings",
+      "responses": [
+        {
+          "uuid": "c1000007-0000-4000-8000-000000000007",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/semgrep.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "proxyMode": false,
+  "cors": true,
+  "headers": []
+}

@@ -1,0 +1,132 @@
+{
+  "cors": true,
+  "endpointPrefix": "",
+  "headers": [],
+  "hostname": "",
+  "lastMigration": 33,
+  "latency": 0,
+  "name": "blackduck",
+  "port": 3005,
+  "proxyMode": false,
+  "routes": [
+    {
+      "documentation": "issues/columns",
+      "enabled": true,
+      "endpoint": "issues/columns",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/blackduck_columns.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "71598c66-22b0-4e71-83d4-99da177dc908"
+        }
+      ],
+      "type": "http",
+      "uuid": "f6aa4520-3d71-41d5-ba2d-668286da82f7"
+    },
+    {
+      "documentation": "issues/search",
+      "enabled": true,
+      "endpoint": "issues/search",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "databucketID": "",
+          "default": true,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "filePath": "/mock/generated/blackduck_search.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "label": "OK",
+          "latency": 0,
+          "rules": [],
+          "rulesOperator": "OR",
+          "sendFileAsBody": false,
+          "statusCode": 200,
+          "uuid": "cbb213e3-7cbb-4955-a743-58de9172d837"
+        }
+      ],
+      "type": "http",
+      "uuid": "5553bc9f-6673-4819-bd20-e5dbd4f65760"
+    },
+    {
+      "documentation": "api/v2/issues/columns",
+      "enabled": true,
+      "endpoint": "api/v2/issues/columns",
+      "method": "get",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "default": true,
+          "statusCode": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "uuid": "71598c66-22b0-4e71-83d4-99da177dc909",
+          "filePath": "/mock/generated/blackduck_columns.json",
+          "sendFileAsBody": false
+        }
+      ],
+      "type": "http",
+      "uuid": "f6aa4520-3d71-41d5-ba2d-668286da82f8"
+    },
+    {
+      "documentation": "api/v2/issues/search",
+      "enabled": true,
+      "endpoint": "api/v2/issues/search",
+      "method": "post",
+      "responseMode": null,
+      "responses": [
+        {
+          "body": "",
+          "bodyType": "FILE",
+          "default": true,
+          "statusCode": 200,
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "uuid": "cbb213e3-7cbb-4955-a743-58de9172d838",
+          "filePath": "/mock/generated/blackduck_search.json",
+          "sendFileAsBody": false
+        }
+      ],
+      "type": "http",
+      "uuid": "5553bc9f-6673-4819-bd20-e5dbd4f65761"
+    }
+  ],
+  "uuid": "6f2a0f50-be03-4c5e-ba2c-3756577c332b"
+}

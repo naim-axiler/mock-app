@@ -1,0 +1,245 @@
+{
+  "uuid": "e1000001-0000-4000-8000-000000000001",
+  "lastMigration": 33,
+  "name": "gitguardian",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3016,
+  "hostname": "",
+  "routes": [
+    {
+      "uuid": "e1000002-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "GitGuardian API health",
+      "method": "get",
+      "endpoint": "v1/health",
+      "responses": [
+        {
+          "uuid": "e1000003-0000-4000-8000-000000000003",
+          "body": "{\"detail\":\"ok\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e1000004-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "List monitored sources",
+      "method": "get",
+      "endpoint": "v1/sources",
+      "responses": [
+        {
+          "uuid": "e1000005-0000-4000-8000-000000000005",
+          "body": "[{\"id\":1,\"url\":\"https://github.com/acme/app\",\"type\":\"github\",\"full_name\":\"acme/app\",\"health\":\"healthy\"}]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e1000006-0000-4000-8000-000000000006",
+      "type": "http",
+      "documentation": "List secret detectors",
+      "method": "get",
+      "endpoint": "v1/secret_detectors",
+      "responses": [
+        {
+          "uuid": "e1000007-0000-4000-8000-000000000007",
+          "body": "[{\"name\":\"aws_access_key\",\"display_name\":\"AWS Access Key\",\"category\":\"Cloud Provider\",\"type\":\"specific\"}]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e1000008-0000-4000-8000-000000000008",
+      "type": "http",
+      "documentation": "List secret incidents",
+      "method": "get",
+      "endpoint": "v1/incidents/secrets",
+      "responses": [
+        {
+          "uuid": "e1000009-0000-4000-8000-000000000009",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Generated",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "/mock/generated/gitguardian.json",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e100000a-0000-4000-8000-00000000000a",
+      "type": "http",
+      "documentation": "List secret occurrences",
+      "method": "get",
+      "endpoint": "v1/occurrences/secrets",
+      "responses": [
+        {
+          "uuid": "e100000b-0000-4000-8000-00000000000b",
+          "body": "[{\"id\":789,\"incident_id\":1001,\"file_path\":\"config/secrets.yml\",\"line_start\":42,\"line_end\":42,\"commit_sha\":\"abc123def456\",\"author_name\":\"Alice\",\"author_info\":\"alice@example.com\",\"presence\":\"present\",\"source\":{\"id\":1,\"url\":\"https://github.com/acme/app\",\"type\":\"github\",\"full_name\":\"acme/app\"}}]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e100000c-0000-4000-8000-00000000000c",
+      "type": "http",
+      "documentation": "List leaks for incident",
+      "method": "get",
+      "endpoint": "v1/incidents/secrets/:incidentId/leaks",
+      "responses": [
+        {
+          "uuid": "e100000d-0000-4000-8000-00000000000d",
+          "body": "[]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "e100000e-0000-4000-8000-00000000000e",
+      "type": "http",
+      "documentation": "Get secret metadata",
+      "method": "get",
+      "endpoint": "v1/secrets/:secretId",
+      "responses": [
+        {
+          "uuid": "e100000f-0000-4000-8000-00000000000f",
+          "body": "{\"id\":456,\"detector\":{\"name\":\"aws_access_key\",\"display_name\":\"AWS Access Key\"},\"matches\":{\"key\":\"AKIAEXAMPLE\"}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "proxyMode": false,
+  "cors": true,
+  "headers": []
+}

@@ -1,0 +1,81 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2026-05-27T04:59:00Z",
+  "ArtifactName": "acme-corp/payment-service:latest",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "acme-corp/payment-service:latest (debian 11.6)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2021-44228",
+          "PkgName": "log4j-core",
+          "InstalledVersion": "2.14.0",
+          "FixedVersion": "2.17.1",
+          "Severity": "CRITICAL",
+          "Title": "Log4j RCE vulnerability",
+          "Description": "A remote code execution vulnerability exists in Apache Log4j. Affected versions allow JNDI lookup features that can be exploited via malicious input.",
+          "CweIDs": ["CWE-502"],
+          "PrimaryURL": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+          "References": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+            "https://logging.apache.org/log4j/2.x/security.html"
+          ]
+        },
+        {
+          "VulnerabilityID": "CVE-2022-22965",
+          "PkgName": "express",
+          "InstalledVersion": "4.18.1",
+          "FixedVersion": "4.18.3",
+          "Severity": "HIGH",
+          "Title": "SQL Injection in Express.js query parser",
+          "Description": "The Express.js query parser is vulnerable to SQL injection attacks when processing nested query parameters.",
+          "CweIDs": ["CWE-89"],
+          "PrimaryURL": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965",
+          "References": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+          ]
+        },
+        {
+          "VulnerabilityID": "CVE-2023-0286",
+          "PkgName": "openssl",
+          "InstalledVersion": "1.1.1k",
+          "FixedVersion": "1.1.1n",
+          "Severity": "HIGH",
+          "Title": "OpenSSL certificate validation bypass",
+          "Description": "OpenSSL fails to properly validate TLS certificates in certain conditions.",
+          "CweIDs": ["CWE-295"],
+          "PrimaryURL": "https://nvd.nist.gov/vuln/detail/CVE-2023-0286",
+          "References": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-0286"
+          ]
+        }
+      ]
+    },
+    {
+      "Target": "infra-terraform/main.tf",
+      "Class": "config",
+      "Type": "terraform",
+      "Misconfigurations": [
+        {
+          "ID": "AVD-AWS-0089",
+          "Title": "S3 bucket allows public read access",
+          "Description": "The S3 bucket has a policy that allows public read access to all objects.",
+          "Severity": "CRITICAL",
+          "Resolution": "Remove the public read policy from the S3 bucket",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/avd-aws-0089"
+        },
+        {
+          "ID": "AVD-AWS-0090",
+          "Title": "RDS database not encrypted at rest",
+          "Description": "The RDS instance does not have encryption enabled at rest.",
+          "Severity": "HIGH",
+          "Resolution": "Enable encryption at rest for the RDS instance",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/avd-aws-0090"
+        }
+      ]
+    }
+  ]
+}

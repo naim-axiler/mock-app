@@ -1,0 +1,1175 @@
+openapi: 3.0.3
+info:
+  title: Wiz API
+  description: 'OpenAPI specification for the Wiz cloud security platform GraphQL API.
+
+    Based on documentation from https://docs.cribl.io/stream/4.2/usecase-wiz-api/
+
+
+    Wiz exposes a single GraphQL endpoint for querying cloud security data including
+
+    audit logs, configuration findings, issues, and vulnerabilities.
+
+    '
+  version: 1.0.0
+  contact:
+    name: Wiz Support
+    url: https://www.wiz.io/
+servers:
+- url: https://api.us17.app.wiz.io
+  description: Wiz API (US17 region — replace with your org's endpoint)
+- url: https://api.app.wiz.io
+  description: Wiz API (generic)
+security:
+- oauth2: []
+paths:
+  /oauth/token:
+    post:
+      summary: OAuth2 Token Endpoint
+      description: 'Obtain an access token using client credentials. The token must be included
+
+        as a Bearer token in the Authorization header for all GraphQL requests.
+
+        '
+      operationId: getOAuthToken
+      tags:
+      - Authentication
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+              - client_id
+              - client_secret
+              - audience
+              - grant_type
+              properties:
+                client_id:
+                  type: string
+                  description: Wiz Client ID (53-character string)
+                  example: <WIZ_CLIENT_ID>
+                client_secret:
+                  type: string
+                  description: Wiz Client Secret (64-character string)
+                  example: <WIZ_CLIENT_SECRET>
+                audience:
+                  type: string
+                  description: Token audience
+                  example: wiz-api
+                grant_type:
+                  type: string
+                  description: OAuth2 grant type
+                  enum:
+                  - client_credentials
+                  example: client_credentials
+              example:
+                client_id: 12345678-1234-1234-1234-123456789abc
+                client_secret: sk-example123456789
+                audience: example
+                grant_type: client_credentials
+          application/json:
+            schema:
+              type: object
+              required:
+              - client_id
+              - client_secret
+              - audience
+              - grant_type
+              properties:
+                client_id:
+                  type: string
+                  description: Wiz Client ID
+                  example: <WIZ_CLIENT_ID>
+                client_secret:
+                  type: string
+                  description: Wiz Client Secret
+                  example: <WIZ_CLIENT_SECRET>
+                audience:
+                  type: string
+                  description: Token audience
+                  example: wiz-api
+                grant_type:
+                  type: string
+                  description: OAuth2 grant type
+                  enum:
+                  - client_credentials
+                  example: client_credentials
+              example:
+                client_id: 12345678-1234-1234-1234-123456789abc
+                client_secret: sk-example123456789
+                audience: example
+                grant_type: client_credentials
+      responses:
+        '200':
+          description: Successful token response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized — invalid client credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /graphql:
+    post:
+      summary: Wiz GraphQL API
+      description: 'Single GraphQL endpoint for querying all Wiz data. The request body contains
+
+        a GraphQL query string and optional variables.
+
+
+        **Rate Limit:** Do not exceed 3 requests per second. Exceeding this limit
+
+        may result in HTTP 429 Too Many Requests errors.
+
+
+        **Result Limits:**
+
+        | API | Limit (results) |
+
+        |-----|----------------|
+
+        | Audit Logs | 10,000 |
+
+        | Cloud Configuration | 10,000 |
+
+        | Issues | no limit |
+
+        | Vulnerability | no limit |
+
+        '
+      operationId: graphqlQuery
+      tags:
+      - GraphQL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GraphQLRequest'
+            examples:
+              auditLogEntries:
+                summary: Query Audit Logs
+                description: Retrieve audit log entries with pagination
+                value:
+                  query: "query AuditLogTable($first: Int, $after: String, $filterBy: AuditLogEntryFilters) {\n  auditLogEntries(first:\
+                    \ $first, after: $after, filterBy: $filterBy) {\n    nodes {\n      id\n      action\n      requestId\n\
+                    \      status\n      timestamp\n      actionParameters\n      userAgent\n      sourceIP\n      serviceAccount\
+                    \ {\n        id\n        name\n      }\n      user {\n        id\n        name\n      }\n    }\n    pageInfo\
+                    \ {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n"
+                  variables:
+                    first: 50
+              configurationFindings:
+                summary: Query Configuration Findings
+                description: Retrieve cloud configuration findings with pagination
+                value:
+                  query: "query CloudConfigurationFindingsPage(\n  $filterBy: ConfigurationFindingFilters\n  $first: Int\n\
+                    \  $after: String\n  $orderBy: ConfigurationFindingOrder\n) {\n  configurationFindings(\n    filterBy:\
+                    \ $filterBy\n    first: $first\n    after: $after\n    orderBy: $orderBy\n  ) {\n    nodes {\n      id\n\
+                    \      firstSeenAt\n      severity\n      result\n      remediation\n      resource {\n        id\n  \
+                    \      name\n        type\n        subscription {\n          id\n          name\n          externalId\n\
+                    \          cloudProvider\n        }\n        projects {\n          id\n          name\n          riskProfile\
+                    \ {\n            businessImpact\n          }\n        }\n      }\n      rule {\n        id\n        graphId\n\
+                    \        name\n        description\n        remediationInstructions\n      }\n    }\n    pageInfo {\n\
+                    \      hasNextPage\n      endCursor\n    }\n  }\n}\n"
+                  variables:
+                    first: 5
+              issues:
+                summary: Query Issues
+                description: Retrieve security issues with pagination
+                value:
+                  query: "query IssuesTable(\n  $filterBy: IssueFilters\n  $first: Int\n  $after: String\n  $orderBy: IssueOrder\n\
+                    ) {\n  issues(\n    filterBy: $filterBy\n    first: $first\n    after: $after\n    orderBy: $orderBy\n\
+                    \  ) {\n    nodes {\n      id\n      control {\n        id\n        name\n        description\n      \
+                    \  resolutionRecommendation\n      }\n      createdAt\n      updatedAt\n      dueAt\n      project {\n\
+                    \        id\n        name\n        slug\n        businessUnit\n        riskProfile {\n          businessImpact\n\
+                    \        }\n      }\n      status\n      severity\n      entitySnapshot {\n        id\n        type\n\
+                    \        nativeType\n        name\n        status\n        cloudPlatform\n        cloudProviderURL\n \
+                    \       providerId\n        region\n        resourceGroupExternalId\n        subscriptionExternalId\n\
+                    \        subscriptionName\n        subscriptionTags\n        tags\n        externalId\n      }\n     \
+                    \ note\n      serviceTickets {\n        externalId\n        name\n        url\n      }\n    }\n    pageInfo\
+                    \ {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n"
+                  variables:
+                    first: 5
+              vulnerabilityFindings:
+                summary: Query Vulnerability Findings
+                description: Retrieve vulnerability findings with pagination
+                value:
+                  query: "query VulnerabilityFindingsPage(\n  $filterBy: VulnerabilityFindingFilters\n  $first: Int\n  $after:\
+                    \ String\n  $orderBy: VulnerabilityFindingOrder\n) {\n  vulnerabilityFindings(\n    filterBy: $filterBy\n\
+                    \    first: $first\n    after: $after\n    orderBy: $orderBy\n  ) {\n    nodes {\n      id\n      portalUrl\n\
+                    \      name\n      CVEDescription\n      CVSSSeverity\n      score\n      exploitabilityScore\n      impactScore\n\
+                    \      hasExploit\n      hasCisaKevExploit\n      status\n      vendorSeverity\n      firstDetectedAt\n\
+                    \      lastDetectedAt\n      resolvedAt\n      description\n      remediation\n      detailedName\n  \
+                    \    version\n      fixedVersion\n      detectionMethod\n      link\n      locationPath\n      resolutionReason\n\
+                    \      vulnerableAsset {\n        ... on VulnerableAssetBase {\n          id\n          type\n       \
+                    \   name\n          region\n          providerUniqueId\n          cloudProviderURL\n          cloudPlatform\n\
+                    \          status\n          subscriptionName\n          subscriptionExternalId\n          subscriptionId\n\
+                    \          tags\n        }\n        ... on VulnerableAssetVirtualMachine {\n          operatingSystem\n\
+                    \          ipAddresses\n        }\n        ... on VulnerableAssetServerless {\n          runtime\n   \
+                    \     }\n        ... on VulnerableAssetContainerImage {\n          imageId\n        }\n        ... on\
+                    \ VulnerableAssetContainer {\n          ImageExternalId\n          VmExternalId\n          ServerlessContainer\n\
+                    \          PodNamespace\n          PodName\n          NodeName\n        }\n      }\n    }\n    pageInfo\
+                    \ {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n"
+                  variables:
+                    first: 5
+      responses:
+        '200':
+          description: Successful GraphQL query response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLResponse'
+        '400':
+          description: Bad request — invalid query or malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+        '401':
+          description: Unauthorized — invalid or missing access token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+        '403':
+          description: Forbidden — insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+        '429':
+          description: Too Many Requests — rate limit exceeded (max 3 req/s)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphQLErrorResponse'
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.app.wiz.io/oauth/token
+          scopes: {}
+      description: 'OAuth2 client credentials flow. Obtain a token from `/oauth/token` and
+
+        include it as a Bearer token in the `Authorization` header.
+
+        '
+  schemas:
+    TokenResponse:
+      type: object
+      description: OAuth2 token response
+      properties:
+        access_token:
+          type: string
+          description: JWT access token to use in Authorization header
+          example: eyJhbGciOiJSUzI1NiIs...
+        token_type:
+          type: string
+          description: Token type
+          example: Bearer
+        expires_in:
+          type: integer
+          description: Token lifetime in seconds
+          example: 3600
+        scope:
+          type: string
+          description: Granted scopes
+          example: read:audit-logs read:issues read:vulnerabilities
+      example:
+        access_token: sk-example123456789
+        token_type: standard
+        expires_in: 1
+        scope: read write
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: invalid_client
+        error_description:
+          type: string
+          example: Client authentication failed
+      example:
+        error: example
+        error_description: This is an example description.
+    GraphQLRequest:
+      type: object
+      required:
+      - query
+      properties:
+        query:
+          type: string
+          description: The GraphQL query or mutation string
+          example: 'query { issues(first: 5) { nodes { id severity status } } }'
+        variables:
+          type: object
+          description: Variables for the GraphQL query
+          additionalProperties: true
+          example:
+            first: 5
+            filterBy:
+              severity:
+              - HIGH
+        operationName:
+          type: string
+          description: Optional operation name for the query
+          example: IssuesTable
+      example:
+        query: SELECT * FROM table WHERE id = 1
+        variables: {}
+        operationName: Example Name
+    GraphQLResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          description: Response data matching the query structure
+          example:
+            issues:
+              nodes:
+              - id: issue-001
+                severity: HIGH
+                status: OPEN
+              pageInfo:
+                hasNextPage: true
+                endCursor: eyJpZCI6Imlzc3VlLTAwMSJ9
+          properties:
+            auditLogEntries:
+              $ref: '#/components/schemas/AuditLogEntryConnection'
+            configurationFindings:
+              $ref: '#/components/schemas/ConfigurationFindingConnection'
+            issues:
+              $ref: '#/components/schemas/IssueConnection'
+            vulnerabilityFindings:
+              $ref: '#/components/schemas/VulnerabilityFindingConnection'
+        errors:
+          type: array
+          nullable: true
+          items:
+            $ref: '#/components/schemas/GraphQLError'
+          example:
+          - example
+      example:
+        data:
+          auditLogEntries: example
+          configurationFindings: '{"key": "value"}'
+          issues: '["issue1", "issue2"]'
+          vulnerabilityFindings: '["finding1", "finding2"]'
+        errors:
+        - example
+    GraphQLErrorResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          nullable: true
+          example: null
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphQLError'
+          example:
+          - example
+      example:
+        data: {}
+        errors:
+        - example
+    GraphQLError:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Error message
+          example: Invalid query
+        path:
+          type: array
+          items:
+            type: string
+            example: example
+          description: Path to the field that caused the error
+          example:
+          - issues
+          - nodes
+          - severity
+        extensions:
+          type: object
+          additionalProperties: true
+          description: Additional error metadata
+          example:
+            code: GRAPHQL_VALIDATION_FAILED
+            timestamp: '2024-01-15T10:30:00Z'
+      example:
+        message: An example message.
+        path:
+        - example
+        extensions: {}
+    PageInfo:
+      type: object
+      description: Pagination information for cursor-based pagination
+      properties:
+        hasNextPage:
+          type: boolean
+          description: Whether more pages exist
+          example: true
+        endCursor:
+          type: string
+          description: Cursor to fetch the next page
+          example: eyJpZCI6IjEyMzQ1Njc4OTBhYmNkZWY...
+      example:
+        hasNextPage: true
+        endCursor: eyJwYWdlIjoxfQ==
+    AuditLogEntryConnection:
+      type: object
+      description: Connection wrapper for audit log entries
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLogEntry'
+          example:
+          - example
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      example:
+        nodes:
+        - example
+        pageInfo: '1'
+    AuditLogEntry:
+      type: object
+      description: A single audit log entry
+      properties:
+        id:
+          type: string
+          description: Unique identifier
+          example: audit-log-123
+        action:
+          type: string
+          description: Action performed
+          example: LOGIN
+        requestId:
+          type: string
+          description: Request ID
+          example: req-abc-123
+        status:
+          type: string
+          description: Status of the action
+          example: SUCCESS
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp of the event
+          example: '2024-01-15T10:30:00Z'
+        actionParameters:
+          type: object
+          description: Parameters associated with the action
+          additionalProperties: true
+          example:
+            resourceId: res-001
+            action: DELETE
+        userAgent:
+          type: string
+          description: User agent string
+          example: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
+        sourceIP:
+          type: string
+          description: Source IP address
+          format: ipv4
+          example: 203.0.113.42
+        serviceAccount:
+          $ref: '#/components/schemas/ServiceAccount'
+        user:
+          $ref: '#/components/schemas/User'
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        action: create
+        requestId: 12345678-1234-1234-1234-123456789abc
+        status: active
+        timestamp: '2024-01-15T10:30:00Z'
+        actionParameters: {}
+        userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36
+        sourceIP: 192.0.2.1
+        serviceAccount: serviceaccount-12345
+        user: example
+    ServiceAccount:
+      type: object
+      description: Service account associated with the audit log entry
+      properties:
+        id:
+          type: string
+          example: sa-123
+        name:
+          type: string
+          example: automation-service
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+    User:
+      type: object
+      description: User associated with the audit log entry
+      properties:
+        id:
+          type: string
+          example: user-456
+        name:
+          type: string
+          example: john.doe@example.com
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+    ConfigurationFindingConnection:
+      type: object
+      description: Connection wrapper for configuration findings
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationFinding'
+          example:
+          - example
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      example:
+        nodes:
+        - example
+        pageInfo: '1'
+    ConfigurationFinding:
+      type: object
+      description: A cloud configuration finding
+      properties:
+        id:
+          type: string
+          example: cfg-find-789
+        firstSeenAt:
+          type: string
+          format: date-time
+          example: '2024-01-10T08:00:00Z'
+        severity:
+          type: string
+          enum:
+          - CRITICAL
+          - HIGH
+          - MEDIUM
+          - LOW
+          - INFORMATIONAL
+          example: HIGH
+        result:
+          type: string
+          description: Result of the configuration check
+          example: FAIL
+        remediation:
+          type: string
+          description: Remediation guidance
+          example: Enable encryption at rest
+        resource:
+          $ref: '#/components/schemas/Resource'
+        rule:
+          $ref: '#/components/schemas/Rule'
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        firstSeenAt: '2024-01-15T10:30:00Z'
+        severity: CRITICAL
+        result: example
+        remediation: '2024-01-15T10:30:00Z'
+        resource: api
+        rule: example
+    Resource:
+      type: object
+      description: Cloud resource associated with a finding
+      properties:
+        id:
+          type: string
+          example: res-001
+        name:
+          type: string
+          example: production-bucket
+        type:
+          type: string
+          example: BUCKET
+        subscription:
+          $ref: '#/components/schemas/Subscription'
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/Project'
+          example:
+          - example
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        type: standard
+        subscription: 192.0.2.1
+        projects:
+        - example
+    Subscription:
+      type: object
+      description: Cloud subscription/account
+      properties:
+        id:
+          type: string
+          example: sub-001
+        name:
+          type: string
+          example: Production AWS
+        externalId:
+          type: string
+          example: '123456789012'
+        cloudProvider:
+          type: string
+          enum:
+          - AWS
+          - Azure
+          - GCP
+          - OCI
+          example: AWS
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        externalId: 12345678-1234-1234-1234-123456789abc
+        cloudProvider: AWS
+    Project:
+      type: object
+      description: Wiz project
+      properties:
+        id:
+          type: string
+          example: proj-001
+        name:
+          type: string
+          example: Web Services
+        riskProfile:
+          $ref: '#/components/schemas/RiskProfile'
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        riskProfile: /path/to/file
+    RiskProfile:
+      type: object
+      description: Risk profile of a project or resource
+      properties:
+        businessImpact:
+          type: string
+          example: HIGH
+      example:
+        businessImpact: example
+    Rule:
+      type: object
+      description: Security rule that generated the finding
+      properties:
+        id:
+          type: string
+          example: rule-001
+        graphId:
+          type: string
+          example: wiz-rule-001
+        name:
+          type: string
+          example: S3 Bucket Encryption
+        description:
+          type: string
+          example: Ensures S3 buckets have encryption enabled
+        remediationInstructions:
+          type: string
+          example: Navigate to S3 console and enable default encryption
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        graphId: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        description: This is an example description.
+        remediationInstructions: '2024-01-15T10:30:00Z'
+    IssueConnection:
+      type: object
+      description: Connection wrapper for issues
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Issue'
+          example:
+          - example
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      example:
+        nodes:
+        - example
+        pageInfo: '1'
+    Issue:
+      type: object
+      description: A security issue
+      properties:
+        id:
+          type: string
+          example: issue-001
+        control:
+          $ref: '#/components/schemas/Control'
+        createdAt:
+          type: string
+          format: date-time
+          example: '2024-01-12T14:00:00Z'
+        updatedAt:
+          type: string
+          format: date-time
+          example: '2024-01-15T09:00:00Z'
+        dueAt:
+          type: string
+          format: date-time
+          example: '2024-02-01T00:00:00Z'
+        project:
+          $ref: '#/components/schemas/ProjectWithDetails'
+        status:
+          type: string
+          enum:
+          - OPEN
+          - RESOLVED
+          - IN_PROGRESS
+          - REJECTED
+          example: OPEN
+        severity:
+          type: string
+          enum:
+          - CRITICAL
+          - HIGH
+          - MEDIUM
+          - LOW
+          - INFORMATIONAL
+          example: HIGH
+        entitySnapshot:
+          $ref: '#/components/schemas/EntitySnapshot'
+        note:
+          type: string
+          description: Optional note on the issue
+          example: Scheduled for remediation next sprint
+        serviceTickets:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceTicket'
+          example:
+          - example
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        control: AC-2
+        createdAt: '2024-01-15T10:30:00Z'
+        updatedAt: '2024-01-15T10:30:00Z'
+        dueAt: '2024-01-15T10:30:00Z'
+        project: example
+        status: OPEN
+        severity: CRITICAL
+        entitySnapshot: example
+        note: This is an example comment.
+        serviceTickets:
+        - example
+    Control:
+      type: object
+      description: Security control associated with an issue
+      properties:
+        id:
+          type: string
+          example: ctrl-001
+        name:
+          type: string
+          example: Public S3 Bucket
+        description:
+          type: string
+          example: Detects S3 buckets with public access
+        resolutionRecommendation:
+          type: string
+          example: Remove public access policies
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        description: This is an example description.
+        resolutionRecommendation: '2024-01-15T10:30:00Z'
+    ProjectWithDetails:
+      type: object
+      description: Wiz project with detailed fields
+      properties:
+        id:
+          type: string
+          example: proj-001
+        name:
+          type: string
+          example: Web Services
+        slug:
+          type: string
+          example: web-services
+        businessUnit:
+          type: string
+          example: Engineering
+        riskProfile:
+          $ref: '#/components/schemas/RiskProfile'
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        slug: example-slug
+        businessUnit: bytes
+        riskProfile: /path/to/file
+    EntitySnapshot:
+      type: object
+      description: Snapshot of the entity at the time the issue was detected
+      properties:
+        id:
+          type: string
+          example: ent-001
+        type:
+          type: string
+          example: BUCKET
+        nativeType:
+          type: string
+          example: AWS::S3::Bucket
+        name:
+          type: string
+          example: public-bucket
+        status:
+          type: string
+          example: ACTIVE
+        cloudPlatform:
+          type: string
+          example: AWS
+        cloudProviderURL:
+          type: string
+          format: uri
+          example: https://s3.console.aws.amazon.com/s3/buckets/public-bucket
+        providerId:
+          type: string
+          example: arn:aws:s3:::public-bucket
+        region:
+          type: string
+          example: us-east-1
+        resourceGroupExternalId:
+          type: string
+          example: rg-001
+        subscriptionExternalId:
+          type: string
+          example: '123456789012'
+        subscriptionName:
+          type: string
+          example: Production
+        subscriptionTags:
+          type: object
+          additionalProperties:
+            type: string
+            example: example
+          example:
+            env: production
+            team: platform
+        tags:
+          type: object
+          additionalProperties:
+            type: string
+            example: example
+          example:
+            owner: team-platform
+        externalId:
+          type: string
+          example: public-bucket
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        type: standard
+        nativeType: standard
+        name: Example Name
+        status: active
+        cloudPlatform: linux
+        cloudProviderURL: https://api.example.com/v1/resource
+        providerId: 12345678-1234-1234-1234-123456789abc
+        region: us-east-1
+        resourceGroupExternalId: group-12345
+        subscriptionExternalId: 12345678-1234-1234-1234-123456789abc
+        subscriptionName: 192.0.2.1
+        subscriptionTags: {}
+        tags: {}
+        externalId: 12345678-1234-1234-1234-123456789abc
+    ServiceTicket:
+      type: object
+      description: External service ticket linked to an issue
+      properties:
+        externalId:
+          type: string
+          example: TICKET-1234
+        name:
+          type: string
+          example: Fix Public S3 Bucket
+        url:
+          type: string
+          format: uri
+          example: https://jira.example.com/browse/TICKET-1234
+      example:
+        externalId: 12345678-1234-1234-1234-123456789abc
+        name: Example Name
+        url: https://api.example.com/v1/resource
+    VulnerabilityFindingConnection:
+      type: object
+      description: Connection wrapper for vulnerability findings
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/VulnerabilityFinding'
+          example:
+          - example
+        pageInfo:
+          $ref: '#/components/schemas/PageInfo'
+      example:
+        nodes:
+        - example
+        pageInfo: '1'
+    VulnerabilityFinding:
+      type: object
+      description: A vulnerability finding
+      properties:
+        id:
+          type: string
+          example: vuln-001
+        portalUrl:
+          type: string
+          format: uri
+          description: URL to the vulnerability in Wiz portal
+          example: https://app.wiz.io/vulnerabilities/vuln-001
+        name:
+          type: string
+          example: CVE-2024-1234
+        CVEDescription:
+          type: string
+          description: CVE description
+          example: Buffer overflow in example library
+        CVSSSeverity:
+          type: string
+          enum:
+          - CRITICAL
+          - HIGH
+          - MEDIUM
+          - LOW
+          - INFORMATIONAL
+          example: HIGH
+        score:
+          type: number
+          format: float
+          description: CVSS score
+          example: 8.5
+        exploitabilityScore:
+          type: number
+          format: float
+          example: 3.9
+        impactScore:
+          type: number
+          format: float
+          example: 5.9
+        hasExploit:
+          type: boolean
+          description: Whether a public exploit exists
+          example: true
+        hasCisaKevExploit:
+          type: boolean
+          description: Whether the vulnerability is in CISA KEV catalog
+          example: false
+        status:
+          type: string
+          enum:
+          - OPEN
+          - RESOLVED
+          - IN_PROGRESS
+          example: OPEN
+        vendorSeverity:
+          type: string
+          example: HIGH
+        firstDetectedAt:
+          type: string
+          format: date-time
+          example: '2024-01-01T00:00:00Z'
+        lastDetectedAt:
+          type: string
+          format: date-time
+          example: '2024-01-15T00:00:00Z'
+        resolvedAt:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        description:
+          type: string
+          example: A buffer overflow vulnerability was detected...
+        remediation:
+          type: string
+          example: Upgrade to version 2.0.1 or later
+        detailedName:
+          type: string
+          example: example-lib 1.2.3 - CVE-2024-1234
+        version:
+          type: string
+          example: 1.2.3
+        fixedVersion:
+          type: string
+          example: 2.0.1
+        detectionMethod:
+          type: string
+          example: PACKAGE
+        link:
+          type: string
+          format: uri
+          example: https://nvd.nist.gov/vuln/detail/CVE-2024-1234
+        locationPath:
+          type: string
+          example: /usr/lib/example.so
+        resolutionReason:
+          type: string
+          nullable: true
+          example: null
+        vulnerableAsset:
+          $ref: '#/components/schemas/VulnerableAsset'
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        portalUrl: https://api.example.com/v1/resource
+        name: Example Name
+        CVEDescription: This is an example description.
+        CVSSSeverity: CRITICAL
+        score: 8.5
+        exploitabilityScore: 8.5
+        impactScore: 8.5
+        hasExploit: true
+        hasCisaKevExploit: true
+        status: OPEN
+        vendorSeverity: high
+        firstDetectedAt: '2024-01-15T10:30:00Z'
+        lastDetectedAt: '2024-01-15T10:30:00Z'
+        resolvedAt: '2024-01-15T10:30:00Z'
+        description: This is an example description.
+        remediation: '2024-01-15T10:30:00Z'
+        detailedName: Detailed information about this item.
+        version: 1.0.0
+        fixedVersion: 1.0.0
+        detectionMethod: GET
+        link: https://api.example.com/v1/resource
+        locationPath: /path/to/file.txt
+        resolutionReason: Example reason for this action.
+        vulnerableAsset: example
+    VulnerableAsset:
+      type: object
+      description: Asset affected by the vulnerability
+      properties:
+        id:
+          type: string
+          example: asset-001
+        type:
+          type: string
+          enum:
+          - VIRTUAL_MACHINE
+          - CONTAINER_IMAGE
+          - CONTAINER
+          - SERVERLESS
+          example: VIRTUAL_MACHINE
+        name:
+          type: string
+          example: web-server-01
+        region:
+          type: string
+          example: us-east-1
+        providerUniqueId:
+          type: string
+          example: i-0abcd1234efgh5678
+        cloudProviderURL:
+          type: string
+          format: uri
+          example: https://console.aws.amazon.com/ec2/home?region=us-east-1#InstanceDetails:i-0abcd1234efgh5678
+        cloudPlatform:
+          type: string
+          example: AWS
+        status:
+          type: string
+          example: ACTIVE
+        subscriptionName:
+          type: string
+          example: Production
+        subscriptionExternalId:
+          type: string
+          example: '123456789012'
+        subscriptionId:
+          type: string
+          example: sub-001
+        tags:
+          type: object
+          additionalProperties:
+            type: string
+            example: example
+          example:
+            env: production
+            team: platform
+        operatingSystem:
+          type: string
+          description: Present for VIRTUAL_MACHINE assets
+          example: Ubuntu 22.04 LTS
+        ipAddresses:
+          type: array
+          description: Present for VIRTUAL_MACHINE assets
+          items:
+            type: string
+            example: example
+          example:
+          - 10.0.1.5
+          - 203.0.113.10
+        runtime:
+          type: string
+          description: Present for SERVERLESS assets
+          example: nodejs18.x
+        imageId:
+          type: string
+          description: Present for CONTAINER_IMAGE assets
+          example: sha256:abc123...
+        ImageExternalId:
+          type: string
+          description: Present for CONTAINER assets
+          example: img-ext-001
+        VmExternalId:
+          type: string
+          description: Present for CONTAINER assets
+          example: vm-ext-001
+        ServerlessContainer:
+          type: string
+          description: Present for CONTAINER assets
+          example: sls-cont-001
+        PodNamespace:
+          type: string
+          description: Present for CONTAINER assets
+          example: default
+        PodName:
+          type: string
+          description: Present for CONTAINER assets
+          example: web-pod-7d9f4b8c5-x2k1m
+        NodeName:
+          type: string
+          description: Present for CONTAINER assets
+          example: node-01
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        type: VIRTUAL_MACHINE
+        name: Example Name
+        region: us-east-1
+        providerUniqueId: 12345678-1234-1234-1234-123456789abc
+        cloudProviderURL: https://api.example.com/v1/resource
+        cloudPlatform: linux
+        status: active
+        subscriptionName: 192.0.2.1
+        subscriptionExternalId: 12345678-1234-1234-1234-123456789abc
+        subscriptionId: 12345678-1234-1234-1234-123456789abc
+        tags: {}
+        operatingSystem: '2024-01-15T10:30:00Z'
+        ipAddresses:
+        - example
+        runtime: '2024-01-15T10:30:00Z'
+        imageId: 12345678-1234-1234-1234-123456789abc
+        ImageExternalId: 12345678-1234-1234-1234-123456789abc
+        VmExternalId: 12345678-1234-1234-1234-123456789abc
+        ServerlessContainer: container-12345
+        PodNamespace: default
+        PodName: Example Name
+        NodeName: Example Name

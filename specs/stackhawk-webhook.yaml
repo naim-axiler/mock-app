@@ -1,0 +1,643 @@
+openapi: 3.0.3
+info:
+  title: StackHawk Webhook Integration
+  description: 'OpenAPI specification for the StackHawk Webhook integration.
+
+    StackHawk sends HTTP POST requests to your configured endpoint when events occur.
+
+    This spec describes the payloads received by webhook consumers.
+
+    '
+  version: 1.0.0
+  contact:
+    name: StackHawk Support
+    url: https://www.stackhawk.com/support
+servers:
+- url: https://your-webhook-endpoint.example.com
+  description: Your webhook consumer endpoint
+paths:
+  /webhook:
+    post:
+      summary: Receive StackHawk webhook events
+      description: 'Receive webhook events from StackHawk. The payload structure varies by event type.
+
+        StackHawk sends POST requests from the following IP addresses:
+
+        - 44.227.38.189
+
+        - 54.69.98.33
+
+        - 44.227.81.160
+
+        '
+      operationId: receiveWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - $ref: '#/components/schemas/ScanCompletedEvent'
+              - $ref: '#/components/schemas/ScanStartedEvent'
+              - $ref: '#/components/schemas/ScanErroredEvent'
+              - $ref: '#/components/schemas/AuditEvent'
+            examples:
+              scanCompleted:
+                summary: Scan Completed
+                value:
+                  service: StackHawk
+                  scanCompleted:
+                    scan:
+                      id: 21a4f2da-740b-40d9-9557-696d8aca6a76
+                      hawkscanVersion: 4.0.0
+                      env: Development
+                      status: COMPLETED
+                      application: Contosso
+                      startedTimestamp: '2021-05-18T00:26:41.892Z'
+                      scanURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76
+                      tags:
+                      - name: category
+                        value: ${CATEGORY_FROM_ENV:default}
+                    scanDuration: '1'
+                    spiderDuration: '33'
+                    completedScanStats:
+                      urlsCount: '5'
+                      duration: '34'
+                      scanResultsStats:
+                        totalCount: '3'
+                        lowCount: '2'
+                        mediumCount: '0'
+                        highCount: '0'
+                        lowTriagedCount: '0'
+                        mediumTriagedCount: '1'
+                        highTriagedCount: '0'
+                    findings:
+                    - pluginId: '10106'
+                      pluginName: HTTP Only Site
+                      severity: Medium
+                      host: http://localhost:8080
+                      paths:
+                      - path: /test
+                        method: GET
+                        status: FALSE_POSITIVE
+                        pathURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10106/path/61036/message/49
+                      pathStats:
+                      - status: FALSE_POSITIVE
+                        count: 1
+                      totalCount: '1'
+                      category: HTTP Data Stream Protection
+                      findingURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10106
+                    - pluginId: '10021'
+                      pluginName: X-Content-Type-Options Header Missing
+                      severity: Low
+                      host: http://localhost:8080
+                      paths:
+                      - path: ''
+                        method: GET
+                        status: NEW
+                        pathURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10021/path/32294/message/8
+                      - path: /
+                        method: GET
+                        status: NEW
+                        pathURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10021/path/31943/message/1
+                      pathStats:
+                      - status: NEW
+                        count: 2
+                      totalCount: '2'
+                      category: Information Leakage
+                      findingURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/10021
+              auditEvent:
+                summary: Audit Event
+                value:
+                  service: StackHawk
+                  auditEvent:
+                    eventId: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+                    eventType: USER_ACTIVITY
+                    eventAction: API_KEY_ADDED
+                    organizationId: 12345678-abcd-1234-efgh-123456789012
+                    userId: 87654321-dcba-4321-hgfe-210987654321
+                    userName: Jane Smith
+                    userEmail: jane@example.com
+                    userIPAddr: 192.168.1.100
+                    payload: '{"apiKeyName":"CI/CD Key"}'
+                    timestamp: '2025-03-15T14:30:00.000Z'
+      responses:
+        '200':
+          description: Webhook received successfully
+        '201':
+          description: Webhook received successfully
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized (authentication header invalid)
+        '500':
+          description: Server error
+components:
+  schemas:
+    ScanCompletedEvent:
+      type: object
+      required:
+      - service
+      - scanCompleted
+      properties:
+        service:
+          type: string
+          enum:
+          - StackHawk
+          description: Identifies the source service
+          example: StackHawk
+        scanCompleted:
+          $ref: '#/components/schemas/ScanCompletedPayload'
+      example:
+        service: StackHawk
+        scanCompleted: completed
+    ScanStartedEvent:
+      type: object
+      required:
+      - service
+      - scanStarted
+      properties:
+        service:
+          type: string
+          enum:
+          - StackHawk
+          description: Identifies the source service
+          example: StackHawk
+        scanStarted:
+          type: object
+          required:
+          - scan
+          properties:
+            scan:
+              $ref: '#/components/schemas/Scan'
+          example:
+            scan:
+              id: 21a4f2da-740b-40d9-9557-696d8aca6a76
+              hawkscanVersion: 4.0.0
+              env: Development
+              status: STARTED
+              application: Contosso
+              startedTimestamp: '2021-05-18T00:26:41.892Z'
+              scanURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76
+      example:
+        service: StackHawk
+        scanStarted:
+          scan: example
+    ScanErroredEvent:
+      type: object
+      required:
+      - service
+      - scanErrored
+      properties:
+        service:
+          type: string
+          enum:
+          - StackHawk
+          description: Identifies the source service
+          example: StackHawk
+        scanErrored:
+          type: object
+          required:
+          - scan
+          properties:
+            scan:
+              $ref: '#/components/schemas/Scan'
+            errorMessage:
+              type: string
+              description: Error message describing why the scan failed
+              example: 'Authentication failed: invalid API key provided'
+          example:
+            scan:
+              id: 21a4f2da-740b-40d9-9557-696d8aca6a76
+              hawkscanVersion: 4.0.0
+              env: Development
+              status: ERROR
+              application: Contosso
+              startedTimestamp: '2021-05-18T00:26:41.892Z'
+              scanURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76
+            errorMessage: 'Authentication failed: invalid API key provided'
+      example:
+        service: StackHawk
+        scanErrored:
+          scan: example
+          errorMessage: An example message.
+    ScanCompletedPayload:
+      type: object
+      required:
+      - scan
+      properties:
+        scan:
+          $ref: '#/components/schemas/Scan'
+        scanDuration:
+          type: string
+          description: Duration of the scan in seconds
+          example: '1'
+        spiderDuration:
+          type: string
+          description: Duration of the spider phase in seconds
+          example: '33'
+        completedScanStats:
+          $ref: '#/components/schemas/CompletedScanStats'
+        findings:
+          type: array
+          description: List of vulnerability findings detected during the scan
+          items:
+            $ref: '#/components/schemas/Finding'
+          example:
+          - pluginId: '40012'
+            pluginName: Cross Site Scripting (Reflected)
+            severity: High
+            host: http://localhost:3333
+            totalCount: 4
+            category: Input Sanitization
+            findingURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/40012
+            paths:
+            - path: /?option=javascript:alert(1);&search=ZAP&utf8=✓
+              method: POST
+              status: NEW
+              pathURL: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/40012/path/595936/message/258
+            pathStats:
+            - status: NEW
+              count: 4
+      example:
+        scan: example
+        scanDuration: '2024-01-15T10:30:00Z'
+        spiderDuration: 12345678-1234-1234-1234-123456789abc
+        completedScanStats: '2024-01-15T10:30:00Z'
+        findings:
+        - example
+    Scan:
+      type: object
+      description: Metadata for a HawkScan run
+      required:
+      - id
+      - status
+      - application
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: The scan ID
+          example: 21a4f2da-740b-40d9-9557-696d8aca6a76
+        hawkscanVersion:
+          type: string
+          description: The version of HawkScan used for this scan
+          example: 4.0.0
+        env:
+          type: string
+          description: The name of the scanned environment
+          example: Development
+        status:
+          type: string
+          enum:
+          - STARTED
+          - COMPLETED
+          - ERROR
+          description: Current status of the scan
+          example: COMPLETED
+        application:
+          type: string
+          description: The scanned application name
+          example: Contosso
+        startedTimestamp:
+          type: string
+          format: date-time
+          description: ISO-8601 timestamp of when the scan was started
+          example: '2021-05-18T00:26:41.892Z'
+        scanURL:
+          type: string
+          format: uri
+          description: Link to the StackHawk Platform for this specific scan
+          example: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76
+        tags:
+          type: array
+          description: Tags associated with the scan
+          items:
+            $ref: '#/components/schemas/Tag'
+          example:
+          - name: category
+            value: ${CATEGORY_FROM_ENV:default}
+          - name: team
+            value: platform-security
+      example:
+        id: 12345678-1234-1234-1234-123456789abc
+        hawkscanVersion: 1.0.0
+        env: production
+        status: STARTED
+        application: '2024-01-15T10:30:00Z'
+        startedTimestamp: '2024-01-15T10:30:00Z'
+        scanURL: https://api.example.com/v1/resource
+        tags:
+        - example
+    Tag:
+      type: object
+      required:
+      - name
+      - value
+      properties:
+        name:
+          type: string
+          description: Tag name
+          example: category
+        value:
+          type: string
+          description: Tag value
+          example: ${CATEGORY_FROM_ENV:default}
+      example:
+        name: Example Name
+        value: example-value
+    CompletedScanStats:
+      type: object
+      description: Summary of scan results including finding counts by severity and triage status
+      properties:
+        urlsCount:
+          type: integer
+          description: Number of scanned URLs
+          example: 27
+        duration:
+          type: integer
+          description: Time in seconds for the scan to run
+          example: 44
+        scanResultsStats:
+          type: object
+          required:
+          - totalCount
+          properties:
+            totalCount:
+              type: integer
+              description: Total number of findings
+              example: 12
+            lowCount:
+              type: integer
+              description: Total number of low findings
+              example: 5
+            mediumCount:
+              type: integer
+              description: Total number of medium findings
+              example: 4
+            highCount:
+              type: integer
+              description: Total number of high findings
+              example: 3
+            lowTriagedCount:
+              type: integer
+              description: Total number of low findings that have been triaged
+              example: 2
+            mediumTriagedCount:
+              type: integer
+              description: Total number of medium findings that have been triaged
+              example: 0
+            highTriagedCount:
+              type: integer
+              description: Total number of high findings that have been triaged
+              example: 1
+          example:
+            totalCount: 42
+            lowCount: 42
+            mediumCount: 42
+            highCount: 42
+            lowTriagedCount: 42
+            mediumTriagedCount: 42
+            highTriagedCount: 42
+      example:
+        urlsCount: 42
+        duration: 3600
+        scanResultsStats:
+          totalCount: 42
+          lowCount: 42
+          mediumCount: 42
+          highCount: 42
+          lowTriagedCount: 42
+          mediumTriagedCount: 42
+          highTriagedCount: 42
+    Finding:
+      type: object
+      description: An individual vulnerability detected during the scan
+      required:
+      - pluginId
+      - pluginName
+      - severity
+      - host
+      - totalCount
+      properties:
+        pluginId:
+          type: string
+          description: The ID of the scanner extension that reported the finding
+          example: '40012'
+        pluginName:
+          type: string
+          description: Name of the plugin or vulnerability found
+          example: Cross Site Scripting (Reflected)
+        category:
+          type: string
+          description: Vulnerability category
+          example: Input Sanitization
+        severity:
+          type: string
+          enum:
+          - High
+          - Medium
+          - Low
+          description: Criticality of the finding
+          example: High
+        host:
+          type: string
+          format: uri
+          description: The web application host that was scanned
+          example: http://localhost:3333
+        paths:
+          type: array
+          description: List of all affected paths
+          items:
+            $ref: '#/components/schemas/Path'
+          example:
+          - example
+        pathStats:
+          type: array
+          description: Statistics for the found paths grouped by triage status
+          items:
+            $ref: '#/components/schemas/PathStats'
+          example:
+          - example
+        totalCount:
+          type: integer
+          description: How many scanned paths correspond with this finding
+          example: 4
+        findingURL:
+          type: string
+          format: uri
+          description: Link to the StackHawk Platform for this finding's overview
+          example: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/40012
+      example:
+        pluginId: 12345678-1234-1234-1234-123456789abc
+        pluginName: Example Name
+        category: general
+        severity: High
+        host: https://api.example.com/v1/resource
+        paths:
+        - example
+        pathStats:
+        - example
+        totalCount: 42
+        findingURL: https://api.example.com/v1/resource
+    Path:
+      type: object
+      description: A specific endpoint where the vulnerability was detected
+      required:
+      - path
+      - method
+      - status
+      properties:
+        path:
+          type: string
+          description: The specific path relative to the hostname
+          example: /?option=javascript:alert(1);&search=ZAP&utf8=✓
+        method:
+          type: string
+          description: HTTP method or GraphQL operation
+          example: POST
+        status:
+          type: string
+          enum:
+          - NEW
+          - FALSE_POSITIVE
+          - RISK_ACCEPTED
+          - PROMOTED
+          description: Triage status of the path
+          example: NEW
+        pathURL:
+          type: string
+          format: uri
+          description: Link to the StackHawk Platform for this scanned path
+          example: https://app.stackhawk.com/scans/21a4f2da-740b-40d9-9557-696d8aca6a76/finding/40012/path/595936/message/258
+      example:
+        path: /path/to/file.txt
+        method: GET
+        status: NEW
+        pathURL: https://api.example.com/v1/resource
+    PathStats:
+      type: object
+      description: Count of paths grouped by triage status
+      required:
+      - status
+      - count
+      properties:
+        status:
+          type: string
+          enum:
+          - NEW
+          - FALSE_POSITIVE
+          - RISK_ACCEPTED
+          - PROMOTED
+          description: Triage status
+          example: NEW
+        count:
+          type: integer
+          description: How many of the paths are triaged with that status
+          example: 1
+      example:
+        status: NEW
+        count: 42
+    AuditEvent:
+      type: object
+      required:
+      - service
+      - auditEvent
+      properties:
+        service:
+          type: string
+          enum:
+          - StackHawk
+          description: Identifies the source service
+          example: StackHawk
+        auditEvent:
+          $ref: '#/components/schemas/AuditEventMessage'
+      example:
+        service: StackHawk
+        auditEvent: example
+    AuditEventMessage:
+      type: object
+      description: Details about the audit activity that triggered the webhook
+      required:
+      - eventId
+      - eventType
+      - eventAction
+      - organizationId
+      - timestamp
+      properties:
+        eventId:
+          type: string
+          format: uuid
+          description: Unique identifier for this audit event
+          example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+        eventType:
+          type: string
+          enum:
+          - USER_ACTIVITY
+          - ORG_ACTIVITY
+          description: Type of audit event
+          example: USER_ACTIVITY
+        eventAction:
+          type: string
+          description: 'The specific action that occurred.
+
+            For USER_ACTIVITY: INVITE_USER, USER_INVITE_REVOKED, REMOVE_USER, USER_JOINED_ORG, USER_MODIFIED, USER_PASSWORD_MODIFIED,
+            USER_PREFERENCES_MODIFIED, USER_CONVERTED_TO_SAML_IDP, SCAN_STARTED, SCAN_COMPLETED, SCAN_ERRORED, SCAN_REMOVED,
+            INTEGRATION_ADDED, INTEGRATION_MODIFIED, INTEGRATION_REMOVED, INTEGRATION_START_AUTHORIZATION, APPLICATION_ADDED,
+            APPLICATION_MODIFIED, APPLICATION_REMOVED, APPLICATION_CONFIGURATION_UPDATED, APPLICATIONS_ADDED_FOR_REPOS, ENVIRONMENT_ADDED,
+            ENVIRONMENT_MODIFIED, ENVIRONMENT_REMOVED, API_KEY_ADDED, API_KEY_REMOVED, ALERT_RULE_TRIAGED, ALERT_RULE_REMOVED,
+            TECH_FLAG_ADDED, TECH_FLAG_MODIFIED, TECH_FLAG_REMOVED, SCAN_CONFIG_MODIFIED, DOWNLOAD_SCAN_ASSET, SUBSCRIPTION_MODIFIED,
+            SUBSCRIPTION_ADDED, ORG_DOWNGRADED, ORG_MODIFIED, ORG_SETTINGS_MODIFIED, CUSTOM_TEST_SCRIPT_ADDED, CUSTOM_TEST_SCRIPT_REMOVED,
+            APPLICATION_POLICY_MODIFIED, ORGANIZATION_POLICY_ADDED, ORGANIZATION_POLICY_MODIFIED, ORGANIZATION_POLICY_REMOVED,
+            ORGANIZATION_CONFIGURATION_ADDED, ORGANIZATION_CONFIGURATION_MODIFIED, ORGANIZATION_CONFIGURATION_REMOVED, TEAM_ADDED,
+            TEAM_UPDATED, TEAM_DELETED, REPO_MODIFIED, REPO_REMOVED, USER_SECRET_ADDED, USER_SECRET_REMOVED, USER_SECRET_USED,
+            BUILD_OPEN_API_SPEC_REQUESTED, USER_PERCH_KEY_REQUESTED, USER_PERCH_KEY_VALIDATED
+
+            For ORG_ACTIVITY: EXTERNAL_ALERTS_TRIAGED
+
+            '
+          example: API_KEY_ADDED
+        organizationId:
+          type: string
+          format: uuid
+          description: The organization where the activity occurred
+          example: 12345678-abcd-1234-efgh-123456789012
+        userId:
+          type: string
+          format: uuid
+          description: The user who performed the action
+          example: 87654321-dcba-4321-hgfe-210987654321
+        userName:
+          type: string
+          description: Display name of the user
+          example: Jane Smith
+        userEmail:
+          type: string
+          format: email
+          description: Email address of the user
+          example: jane@example.com
+        userIPAddr:
+          type: string
+          format: ipv4
+          description: IP address of the user
+          example: 192.168.1.100
+        payload:
+          type: string
+          description: JSON string with event-specific details
+          example: '{"apiKeyName":"CI/CD Key"}'
+        timestamp:
+          type: string
+          format: date-time
+          description: ISO-8601 timestamp of when the event occurred
+          example: '2025-03-15T14:30:00.000Z'
+      example:
+        eventId: 12345678-1234-1234-1234-123456789abc
+        eventType: USER_ACTIVITY
+        eventAction: create
+        organizationId: 12345678-1234-1234-1234-123456789abc
+        userId: 12345678-1234-1234-1234-123456789abc
+        userName: johndoe
+        userEmail: user@example.com
+        userIPAddr: 192.0.2.1
+        payload: '{"key": "value"}'
+        timestamp: '2024-01-15T10:30:00Z'

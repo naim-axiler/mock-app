@@ -1,0 +1,105 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "payment-service/internal/db/queries.go"
+                },
+                "region": {
+                  "endLine": 47,
+                  "startLine": 42
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "User-controlled data is used in a SQL query without parameterization"
+          },
+          "ruleId": "cs/sql-injection"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web-frontend/src/components/UserProfile.jsx"
+                },
+                "region": {
+                  "endLine": 92,
+                  "startLine": 87
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "User input is rendered directly into HTML without escaping"
+          },
+          "ruleId": "js/xss"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "customer-api/config/database.js"
+                },
+                "region": {
+                  "endLine": 15,
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Hardcoded database password detected in source code"
+          },
+          "ruleId": "go/hardcoded-credentials"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "codeql",
+          "rules": [
+            {
+              "id": "cs/sql-injection",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CWE-89"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "js/xss",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CWE-79"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "go/hardcoded-credentials",
+              "relationships": [
+                {
+                  "target": {
+                    "id": "CWE-798"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
